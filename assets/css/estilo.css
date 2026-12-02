@@ -577,11 +577,30 @@ img {
 }
 
 .capa-inicio {
-  min-height: clamp(580px, 92vh, 820px);
-  padding-block: calc(var(--altura-topo) + 3rem) clamp(3.5rem, 9vh, 6rem);
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  min-height: clamp(620px, 96vh, 880px);
+  padding-block: calc(var(--altura-topo) + 2rem) clamp(9rem, 22vh, 13rem);
   background-image:
     linear-gradient(90deg, #2b2024f2 0%, #2b2024cc 45%, #2b202433 100%),
-    linear-gradient(0deg, #2b2024b3, transparent 40%), url('../img/arquitetura.webp');
+    url('../img/arquitetura.webp');
+}
+
+/* A parte de baixo da foto se dissolve no fundo da página, sem borda marcada. */
+.capa-inicio::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 38%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #fefefe33 30%,
+    #fefefeb3 65%,
+    var(--branco) 100%
+  );
 }
 
 .capa-inicio-conteudo {
