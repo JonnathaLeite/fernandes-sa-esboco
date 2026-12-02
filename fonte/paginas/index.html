@@ -5,6 +5,22 @@ descricao: Escritório de Direito Previdenciário em Ji-Paraná, RO. Aposentador
 menu: inicio
 -->
 <section class="capa-inicio" aria-labelledby="inicio-titulo">
+  <div class="capa-inicio-midia" data-capa aria-hidden="true">
+    <div
+      class="capa-slide is-ativo"
+      style="background-image: url('{{ raiz }}assets/img/arquitetura.webp')"></div>
+    <div
+      class="capa-slide"
+      style="background-image: url('{{ raiz }}assets/img/documentos.webp')"></div>
+    <div
+      class="capa-slide"
+      style="background-image: url('{{ raiz }}assets/img/servicos.webp')"></div>
+    <!--
+      Vídeo institucional: coloque o arquivo em assets/videos/ e adicione aqui, por exemplo
+      <video class="capa-slide" src="{{ raiz }}assets/videos/institucional.mp4" muted playsinline preload="metadata"></video>
+      O vídeo toca sem som e, ao terminar, o banner segue para o próximo slide.
+    -->
+  </div>
   <div class="wrap capa-inicio-conteudo">
     <p class="eyebrow">Direito Previdenciário · <span class="sem-quebra">Ji-Paraná, RO</span></p>
     <h1 id="inicio-titulo">Seus direitos previdenciários, analisados com cuidado</h1>
@@ -25,6 +41,10 @@ menu: inicio
         </svg>
         Fale pelo WhatsApp
       </a>
+    </div>
+    <div class="capa-controles" data-capa-controles hidden>
+      <div class="capa-pontos" role="group" aria-label="Escolher imagem de fundo"></div>
+      <button class="capa-pausa" type="button" data-capa-pausa>Pausar</button>
     </div>
   </div>
 </section>

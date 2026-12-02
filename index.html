@@ -26,8 +26,9 @@
       content="https://jonnathaleite.github.io/fernandes-sa-esboco/assets/img/compartilhar.webp" />
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fontes/dmsans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/estilo.css?v=6a826bac" />
+    <link rel="stylesheet" href="assets/css/estilo.css?v=10e8339a" />
     <script src="assets/js/menu.js?v=9018db42" defer></script>
+    <script src="assets/js/capa.js?v=775b8c94" defer></script>
     <script src="assets/js/noticias.js?v=dc566bdf" defer></script>
     <script src="assets/js/duvidas.js?v=92aeaeca" defer></script>
     <script src="assets/js/servicos.js?v=f7852d35" defer></script>
@@ -118,6 +119,18 @@
 
     <main id="conteudo">
       <section class="capa-inicio" aria-labelledby="inicio-titulo">
+        <div class="capa-inicio-midia" data-capa aria-hidden="true">
+          <div
+            class="capa-slide is-ativo"
+            style="background-image: url('assets/img/arquitetura.webp')"></div>
+          <div class="capa-slide" style="background-image: url('assets/img/documentos.webp')"></div>
+          <div class="capa-slide" style="background-image: url('assets/img/servicos.webp')"></div>
+          <!--
+      Vídeo institucional: coloque o arquivo em assets/videos/ e adicione aqui, por exemplo
+      <video class="capa-slide" src="assets/videos/institucional.mp4" muted playsinline preload="metadata"></video>
+      O vídeo toca sem som e, ao terminar, o banner segue para o próximo slide.
+    -->
+        </div>
         <div class="wrap capa-inicio-conteudo">
           <p class="eyebrow">
             Direito Previdenciário · <span class="sem-quebra">Ji-Paraná, RO</span>
@@ -140,6 +153,10 @@
               </svg>
               Fale pelo WhatsApp
             </a>
+          </div>
+          <div class="capa-controles" data-capa-controles hidden>
+            <div class="capa-pontos" role="group" aria-label="Escolher imagem de fundo"></div>
+            <button class="capa-pausa" type="button" data-capa-pausa>Pausar</button>
           </div>
         </div>
       </section>

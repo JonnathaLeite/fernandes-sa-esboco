@@ -227,6 +227,7 @@ def montar(meta, conteudo, raiz, caminho_saida, extras):
         "ano": date.today().year,
         "v_css": versao("assets/css/estilo.css"),
         "v_menu": versao("assets/js/menu.js"),
+        "v_capa": versao("assets/js/capa.js"),
         "v_servicos": versao("assets/js/servicos.js"),
         "v_noticias": versao("assets/js/noticias.js"),
         "v_duvidas": versao("assets/js/duvidas.js"),
