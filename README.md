@@ -156,7 +156,6 @@ O layout das páginas institucionais fica nos arquivos do tema. Para mudar texto
 
 ## Pendências do cliente
 
-- [ ] Razão social e CNPJ na política de privacidade.
 - [ ] Nome e contato do encarregado de dados (LGPD).
 - [ ] Apresentação profissional e fotos oficiais dos advogados.
 - [ ] Domínio definitivo.

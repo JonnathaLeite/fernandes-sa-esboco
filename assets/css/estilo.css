@@ -1229,6 +1229,12 @@ img {
   font-weight: 700;
 }
 
+.perfil-sociedade {
+  margin: -0.4rem 0 1rem;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
 @media (max-width: 680px) {
   .perfil {
     grid-template-columns: 1fr;
@@ -1891,7 +1897,7 @@ img {
 .footer-legal {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 0.25rem 1.5rem;
   margin-top: 2.25rem;
@@ -1912,6 +1918,22 @@ img {
 
 .footer-legal a:hover {
   color: var(--vinho);
+}
+
+.footer-legal > div {
+  flex: 1 1 32rem;
+}
+
+.footer-legal .nowrap {
+  white-space: nowrap;
+}
+
+.footer-legal .footer-sociedades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.5rem;
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
 }
 
 .footer-legal .credito {
