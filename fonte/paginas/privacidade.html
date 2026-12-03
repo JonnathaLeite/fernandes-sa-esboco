@@ -44,14 +44,9 @@ chamada: Como tratamos os dados pessoais de quem visita o site e de quem fala co
     </p>
     <p>
       E-mail:
-      <a href="mailto:advocaciafernandesesa@gmail.com">advocaciafernandesesa@gmail.com</a>
+      <a href="mailto:{{ email }}">{{ email }}</a>
       · WhatsApp:
-      <a
-        href="https://wa.me/5569992978268?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento."
-        target="_blank"
-        rel="noopener">
-        (69) 99297-8268
-      </a>
+      <a href="{{ whatsapp_url }}" target="_blank" rel="noopener"> {{ whatsapp_exibicao }} </a>
     </p>
   </section>
 
@@ -155,7 +150,7 @@ chamada: Como tratamos os dados pessoais de quem visita o site e de quem fala co
     <ul>
       <li>
         <strong>Provedor de hospedagem do site</strong>, que recebe os dados técnicos de navegação.
-        Atualmente, o site é hospedado no GitHub Pages, serviço da GitHub, Inc.
+        Hospedagem atual: {{ hospedagem }}.
       </li>
       <li>
         <strong>Google</strong>, que exibe o mapa incorporado na página de contato e pode receber
@@ -273,9 +268,8 @@ chamada: Como tratamos os dados pessoais de quem visita o site e de quem fala co
     </p>
     <p>
       Pedidos, dúvidas e reclamações sobre dados pessoais:
-      <a href="mailto:advocaciafernandesesa@gmail.com?subject=Privacidade%20e%20dados%20pessoais">
-        advocaciafernandesesa@gmail.com </a
-      >, com o assunto "Privacidade e dados pessoais".
+      <a href="mailto:{{ email }}?subject=Privacidade%20e%20dados%20pessoais"> {{ email }} </a>, com
+      o assunto "Privacidade e dados pessoais".
     </p>
   </section>
 
