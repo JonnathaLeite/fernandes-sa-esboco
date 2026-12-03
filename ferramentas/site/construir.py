@@ -58,6 +58,7 @@ def valores_comuns(destino, raiz: str, ativo: str = "") -> dict:
         "mapa_incorporado": escape(ESCRITORIO.mapa_incorporado),
         "hospedagem": HOSPEDAGEM,
         "credito": componentes.credito_desenvolvedor(DESENVOLVEDOR_URL),
+        **componentes.valores_das_sociedades(),
         **links_das_paginas(destino, raiz),
         **icones(),
     }

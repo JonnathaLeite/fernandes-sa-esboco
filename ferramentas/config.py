@@ -78,6 +78,38 @@ class Escritorio:
 
 ESCRITORIO = Escritorio()
 
+
+@dataclass(frozen=True)
+class Sociedade:
+    """Sociedade individual de advocacia de cada sócio; juntas atuam como Fernandes & Sá."""
+
+    chave: str
+    razao_social: str
+    nome: str
+    cnpj: str
+    advogado: str
+    oab: str
+
+
+SOCIEDADES = (
+    Sociedade(
+        chave="lucas",
+        razao_social="LUCAS FERNANDES SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+        nome="Lucas Fernandes Sociedade Individual de Advocacia",
+        cnpj="66.766.156/0001-96",
+        advogado="Dr. Lucas Renan Antunes Fernandes",
+        oab="OAB/RO 11772",
+    ),
+    Sociedade(
+        chave="matheus",
+        razao_social="MATHEUS SÁ SOCIEDADE INDIVIDUAL DE ADVOCACIA",
+        nome="Matheus Sá Sociedade Individual de Advocacia",
+        cnpj="67.231.645/0001-06",
+        advogado="Dr. Matheus Sá Santos",
+        oab="OAB/RO 15992",
+    ),
+)
+
 # Chave, rótulo, arquivo no site estático e caminho no WordPress.
 MENU = [
     ("inicio", "Home", "index.html", "/"),

@@ -7,7 +7,7 @@ from urllib.parse import unquote, urlsplit
 
 import pytest
 
-from ferramentas.config import ESCRITORIO
+from ferramentas.config import ESCRITORIO, SOCIEDADES
 
 TERMOS_PROIBIDOS = re.compile(
     r"chatgpt|openai|claude|anthropic|copilot|gemini|cursor\b|windsurf|\bllm\b|lorem ipsum|"
@@ -143,3 +143,11 @@ def test_saida_na_raiz_esta_atualizada(site):
             pytest.skip("Prettier não instalado (rode npm install)")
         publicado = (raiz / arquivo.relative_to(site)).read_text(encoding="utf-8")
         assert gerado.stdout == publicado, f"{arquivo.relative_to(site)} desatualizado: rode a geração"
+
+
+def test_identificacao_das_sociedades(paginas):
+    for sociedade in SOCIEDADES:
+        assert sociedade.razao_social in paginas["privacidade.html"]
+        assert sociedade.cnpj in paginas["profissionais.html"]
+        for nome, html in paginas.items():
+            assert sociedade.cnpj in html, f"{nome}: CNPJ fora do rodapé"

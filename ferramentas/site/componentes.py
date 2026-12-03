@@ -8,7 +8,7 @@ import json
 from datetime import date
 from html import escape
 
-from ferramentas.config import ESCRITORIO, URL_SITE
+from ferramentas.config import ESCRITORIO, SOCIEDADES, URL_SITE
 from ferramentas.conteudo.perguntas import PERGUNTAS, TEMAS
 from ferramentas.conteudo.servicos import SERVICOS
 from ferramentas.site.documentos import parte, preencher
@@ -37,6 +37,26 @@ def resolver_link(destino, raiz: str, alvo: str) -> str:
 
 
 # Artigos (somente no site estático; no WordPress os posts vêm do banco) -------
+
+
+def valores_das_sociedades() -> dict[str, str]:
+    """Identificação das sociedades no rodapé, na política de privacidade e em cada perfil."""
+    rodape = "".join(
+        f'<span>{escape(soc.nome)} · <span class="nowrap">CNPJ {soc.cnpj}</span></span>' for soc in SOCIEDADES
+    )
+    itens = [
+        f"<strong>{escape(soc.razao_social)}</strong>, CNPJ {soc.cnpj}, "
+        f"sob responsabilidade do {escape(soc.advogado)} ({soc.oab})"
+        for soc in SOCIEDADES
+    ]
+    lista = "".join(f"<li>{item}{'.' if item is itens[-1] else ';'}</li>" for item in itens)
+    valores = {
+        "sociedades_rodape": f'<p class="footer-sociedades">{rodape}</p>',
+        "sociedades_lista": f"<ul>{lista}</ul>",
+    }
+    for soc in SOCIEDADES:
+        valores[f"sociedade_{soc.chave}"] = f'<p class="perfil-sociedade">{escape(soc.nome)} · CNPJ {soc.cnpj}</p>'
+    return valores
 
 
 def credito_desenvolvedor(url: str) -> str:
