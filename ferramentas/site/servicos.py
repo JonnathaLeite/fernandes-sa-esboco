@@ -1,6 +1,7 @@
 """Serviços do escritório.
 
 Este arquivo alimenta os cards da Home e a página `servicos.html`.
+Textos curtos e em linguagem simples: quem lê não precisa conhecer termos jurídicos.
 O campo `video` aponta para uma pergunta de `ferramentas/videos/perguntas.py`.
 """
 
@@ -8,116 +9,71 @@ SERVICOS = [
     {
         "slug": "aposentadorias",
         "nome": "Aposentadorias",
-        "resumo": (
-            "Desde a reforma de 2019, a aposentadoria depende de idade, tempo de contribuição e, "
-            "para quem já contribuía antes, de regras de transição que mudam a cada ano. Escolher "
-            "a regra certa faz diferença no momento e no valor do benefício."
-        ),
+        "resumo": "Descobrimos qual regra de aposentadoria é a mais vantajosa para você.",
         "para_quem": [
-            "Aposentadoria por idade e por tempo de contribuição",
-            "Aposentadoria rural, inclusive de quem trabalhou em regime de economia familiar",
-            "Aposentadoria especial, para atividades com exposição a agentes nocivos",
-            "Aposentadoria da pessoa com deficiência",
+            "Por idade",
+            "Por tempo de contribuição",
+            "Rural",
+            "Especial (trabalho insalubre)",
+            "Pessoa com deficiência",
         ],
-        "como_atuamos": (
-            "Analisamos o histórico de contribuições, comparamos as regras aplicáveis e reunimos as "
-            "provas dos períodos que o INSS ainda não reconhece, como atividade rural ou trabalho em "
-            "condições especiais."
-        ),
+        "como_ajudamos": "Conferimos seu histórico e reunimos as provas que faltam.",
         "video": "tempo-de-contribuicao",
     },
     {
         "slug": "bpc-loas",
         "nome": "BPC/LOAS",
         "resumo": (
-            "O Benefício de Prestação Continuada garante um salário mínimo por mês a idosos a partir "
-            "de 65 anos e a pessoas com deficiência em situação de baixa renda, mesmo sem "
-            "contribuição ao INSS."
+            "Um salário mínimo por mês para idosos e pessoas com deficiência de baixa renda, "
+            "mesmo sem nunca ter contribuído."
         ),
-        "para_quem": [
-            "Pessoas a partir de 65 anos em família de baixa renda",
-            "Pessoas com deficiência de qualquer idade, inclusive crianças",
-            "Famílias que tiveram o pedido negado ou o benefício suspenso",
-        ],
-        "como_atuamos": (
-            "Orientamos sobre o CadÚnico, a composição da renda familiar e a avaliação da "
-            "deficiência, e acompanhamos o pedido ou o recurso até a decisão."
-        ),
+        "para_quem": ["Idosos a partir de 65 anos", "Pessoas com deficiência", "Quem teve o pedido negado"],
+        "como_ajudamos": "Cuidamos do pedido, do CadÚnico e da avaliação.",
         "video": "bpc",
     },
     {
         "slug": "incapacidade",
         "nome": "Benefícios por incapacidade",
-        "resumo": (
-            "Quando uma doença ou um acidente impede o trabalho, a lei prevê benefícios temporários "
-            "ou permanentes. A perícia médica e a documentação são decisivas nesses casos."
-        ),
+        "resumo": "Para quem não pode trabalhar por causa de uma doença ou de um acidente.",
         "para_quem": [
-            "Auxílio por incapacidade temporária (antigo auxílio-doença)",
-            "Aposentadoria por incapacidade permanente (antiga aposentadoria por invalidez)",
-            "Auxílio-acidente, quando há sequela que reduz a capacidade de trabalho",
-            "Segurados convocados para revisão do benefício (pente-fino)",
+            "Auxílio-doença",
+            "Aposentadoria por invalidez",
+            "Auxílio-acidente",
+            "Convocados no pente-fino",
         ],
-        "como_atuamos": (
-            "Organizamos laudos e exames, preparamos o segurado para a perícia e atuamos no recurso "
-            "ou na ação judicial quando o benefício é negado ou cessado."
-        ),
+        "como_ajudamos": "Organizamos os laudos e preparamos você para a perícia.",
         "video": "doencas-incapacidade",
     },
     {
         "slug": "pensao",
         "nome": "Pensão por morte",
-        "resumo": (
-            "A pensão por morte é devida aos dependentes de quem era segurado do INSS. A duração e o "
-            "valor variam conforme a idade do dependente, o tempo de união e as contribuições de "
-            "quem faleceu."
-        ),
+        "resumo": "Benefício para a família de quem contribuía para o INSS e faleceu.",
         "para_quem": [
-            "Cônjuges e companheiros, inclusive em união estável",
-            "Filhos menores de 21 anos ou com deficiência",
-            "Pais e irmãos, quando comprovada a dependência econômica",
+            "Marido, esposa ou companheiro(a)",
+            "Filhos menores de 21 anos",
+            "Pais que dependiam de quem faleceu",
         ],
-        "como_atuamos": (
-            "Verificamos a qualidade de segurado de quem faleceu, reunimos as provas de união ou de "
-            "dependência e acompanhamos o pedido junto ao INSS."
-        ),
+        "como_ajudamos": "Reunimos os documentos e acompanhamos o pedido.",
         "video": "acumular-beneficios",
     },
     {
         "slug": "revisoes",
         "nome": "Revisões e planejamento",
-        "resumo": (
-            "Erros no CNIS, períodos não computados e cálculos incorretos podem reduzir o valor do "
-            "benefício. O planejamento ajuda a escolher o melhor momento e a regra mais adequada "
-            "para pedir."
-        ),
+        "resumo": "Para quem acha que recebe menos do que deveria ou quer planejar a aposentadoria.",
         "para_quem": [
-            "Quem está perto de se aposentar e quer saber quando e como pedir",
-            "Quem já recebe benefício e desconfia do valor",
-            "Quem tem vínculos ou contribuições faltando no CNIS",
+            "Benefício com valor errado",
+            "Contribuições faltando",
+            "Quem vai se aposentar em breve",
         ],
-        "como_atuamos": (
-            "Conferimos o CNIS período a período, calculamos o tempo de contribuição em cada regra e "
-            "indicamos as correções necessárias antes do pedido."
-        ),
+        "como_ajudamos": "Conferimos tudo e corrigimos o que estiver errado.",
         "video": "conferir-cnis",
     },
     {
         "slug": "recursos",
         "nome": "Recursos e ações judiciais",
-        "resumo": (
-            "Um pedido negado não encerra o assunto. Há prazo para recorrer na via administrativa e, "
-            "em muitos casos, a possibilidade de levar a questão à Justiça Federal."
-        ),
-        "para_quem": [
-            "Quem teve o benefício negado, cessado ou suspenso",
-            "Quem aguarda há muito tempo uma resposta do INSS",
-            "Quem precisa comprovar períodos ou condições que o INSS não reconheceu",
-        ],
-        "como_atuamos": (
-            "Analisamos o motivo da decisão e atuamos no recurso ao Conselho de Recursos da "
-            "Previdência Social ou na ação judicial, observando os prazos de cada etapa."
-        ),
+        "resumo": "O INSS negou? Ainda dá para recorrer ou levar o caso à Justiça.",
+        "para_quem": ["Pedido negado", "Benefício cortado", "Demora na resposta do INSS"],
+        "como_ajudamos": "Analisamos o motivo e recorremos dentro do prazo.",
         "video": "pedido-negado",
     },
 ]
