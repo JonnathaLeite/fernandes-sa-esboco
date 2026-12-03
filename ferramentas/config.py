@@ -32,6 +32,8 @@ _carregar_env()
 URL_SITE = os.environ.get("SITE_URL", "https://jonnathaleite.github.io/fernandes-sa-esboco/")
 URL_SITE = URL_SITE.rstrip("/") + "/"
 # Citado na política de privacidade (seção "Com quem compartilhamos").
+# Site de quem desenvolveu; vazio deixa o crédito do rodapé só como texto.
+DESENVOLVEDOR_URL = os.environ.get("DESENVOLVEDOR_URL", "").strip()
 HOSPEDAGEM = os.environ.get("HOSPEDAGEM", "GitHub Pages (GitHub, Inc.)")
 
 
