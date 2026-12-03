@@ -1,0 +1,22 @@
+[project]
+name = "fernandes-sa-advocacia"
+version = "1.0.0"
+description = "Ferramentas de montagem do site da Fernandes & Sá Advocacia."
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["testes"]
+addopts = "-q"
+markers = ["navegador: testes que abrem o site num navegador real (Playwright)"]
+
+[tool.ruff.lint.per-file-ignores]
+# Textos do site e modelos de HTML: quebrar as linhas prejudicaria a leitura.
+"ferramentas/conteudo/*" = ["E501"]
+"ferramentas/site/componentes.py" = ["E501"]

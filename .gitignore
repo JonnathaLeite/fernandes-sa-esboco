@@ -1,16 +1,54 @@
 # Sistema
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # Editores
 .vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
 .idea/
+*.swp
+
+# Configuração local e segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+
+# Dependências
+node_modules/
+.venv/
+venv/
+env/
 
 # Python
 __pycache__/
-*.pyc
-.venv/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# Saídas temporárias da geração de vídeos
+# Saídas geradas
+dist/
 videos-revisao/
+*.log
+*.tmp
+tmp/
+
+# Arquivos de configuração de assistentes de código
+.cursorrules
+.cursor/
+.windsurfrules
+.claude/
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.github/copilot-instructions.md
+.aider*

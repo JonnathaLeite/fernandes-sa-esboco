@@ -1,0 +1,6 @@
+# Necessário só para desenvolver: gerar capas e vídeos, rodar testes e formatar.
+# O site publicado não depende de nada disto.
+Pillow>=10
+pytest>=8
+playwright>=1.45
+ruff>=0.6
