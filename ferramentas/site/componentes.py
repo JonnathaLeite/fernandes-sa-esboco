@@ -39,6 +39,13 @@ def resolver_link(destino, raiz: str, alvo: str) -> str:
 # Artigos (somente no site estático; no WordPress os posts vêm do banco) -------
 
 
+def credito_desenvolvedor(url: str) -> str:
+    """Crédito do rodapé: link para o site de quem desenvolveu, ou só o nome se não houver endereço."""
+    if not url:
+        return '<strong class="credito">JL Tecnologia</strong>'
+    return f'<a class="credito" href="{escape(url)}" target="_blank" rel="noopener">JL Tecnologia</a>'
+
+
 def capa_do_artigo(slug: str, raiz: str) -> str:
     return f'<img class="artigo-capa" src="{raiz}assets/img/blog/{slug}.webp" alt="" width="1200" height="675" />'
 

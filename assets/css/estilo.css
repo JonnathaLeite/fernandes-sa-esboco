@@ -1914,8 +1914,16 @@ img {
   color: var(--vinho);
 }
 
-.footer-legal strong {
+.footer-legal .credito {
+  font-weight: 700;
   color: var(--texto);
+  text-decoration: none;
+}
+
+.footer-legal a.credito:hover,
+.footer-legal a.credito:focus-visible {
+  color: var(--vinho);
+  text-decoration: underline;
 }
 
 @media (max-width: 900px) {
