@@ -1,268 +1,121 @@
-"""Monta as páginas do site a partir da pasta `fonte/`.
+"""Monta o site estático a partir de `fonte/`.
 
-Cada página em `fonte/paginas/` e cada artigo em `fonte/blog/` começa com um
-bloco de metadados em comentário HTML:
-
-    <!--
-    titulo: Nossos serviços
-    descricao: Texto para o Google e para o compartilhamento.
-    menu: servicos
-    -->
-
-O conteúdo é encaixado no layout `fonte/partes/base.html`, junto com o
-cabeçalho e o rodapé, que ficam em um só lugar. Os marcadores `{{ nome }}`
-são substituídos durante a montagem.
-
-Uso:  python ferramentas/site/construir.py
+Uso:
+    python -m ferramentas.site.construir                  # gera na raiz (GitHub Pages)
+    python -m ferramentas.site.construir --saida dist/site  # pasta pronta para a hospedagem
 """
+
+import argparse
+import shutil
 from datetime import date
 from hashlib import sha1
 from html import escape
 from pathlib import Path
-from urllib.parse import quote
-import re
-import sys
 
-RAIZ = Path(__file__).resolve().parents[2]
-FONTE = RAIZ / "fonte"
-URL_SITE = "https://jonnathaleite.github.io/fernandes-sa-esboco/"
+from ferramentas.config import ASSETS, ESCRITORIO, HOSPEDAGEM, RAIZ, SCRIPTS, URL_SITE
+from ferramentas.site import componentes
+from ferramentas.site.destinos import DestinoEstatico, links_das_paginas, menu
+from ferramentas.site.documentos import documentos, icones, parte, preencher
 
-sys.path.insert(0, str(RAIZ / "ferramentas" / "videos"))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from perguntas import PERGUNTAS, TEMAS  # noqa: E402
-from servicos import SERVICOS  # noqa: E402
-
-MENU = [
-    ("inicio", "Home", "index.html"),
-    ("servicos", "Nossos serviços", "servicos.html"),
-    ("profissionais", "Profissionais", "profissionais.html"),
-    ("duvidas", "Dúvidas em vídeo", "duvidas.html"),
-    ("blog", "Blog", "blog.html"),
-    ("contato", "Contato", "contato.html"),
-]
-
-MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
-         "agosto", "setembro", "outubro", "novembro", "dezembro"]
-
-MARCADOR = re.compile(r"{{\s*([\w-]+)\s*}}")
-METADADOS = re.compile(r"\A\s*<!--(.*?)-->\s*", re.S)
+DESTINO = DestinoEstatico()
+ARQUIVOS_PUBLICOS = ["assets", ".nojekyll"]
 
 
-def ler_documento(caminho):
-    """Separa os metadados do conteúdo de um arquivo da pasta fonte/."""
-    texto = caminho.read_text(encoding="utf-8")
-    bloco = METADADOS.match(texto)
-    if not bloco:
-        raise SystemExit(f"{caminho}: faltam os metadados no início do arquivo.")
-    meta = {}
-    for linha in bloco.group(1).strip().splitlines():
-        chave, _, valor = linha.partition(":")
-        meta[chave.strip()] = valor.strip()
-    return meta, texto[bloco.end():].strip()
+def _versao(arquivo: Path) -> str:
+    """Impressão digital do arquivo, para o navegador não usar uma versão antiga em cache."""
+    return sha1(arquivo.read_bytes()).hexdigest()[:8]
 
 
-def preencher(modelo, valores):
-    def trocar(achado):
-        nome = achado.group(1)
-        if nome not in valores:
-            raise KeyError(f"Marcador sem valor: {{{{ {nome} }}}}")
-        return str(valores[nome])
-    return MARCADOR.sub(trocar, modelo)
-
-
-def parte(nome):
-    return (FONTE / "partes" / f"{nome}.html").read_text(encoding="utf-8")
-
-
-def versao(arquivo):
-    """Impressão digital curta do arquivo, usada para o navegador não servir versões antigas."""
-    return sha1((RAIZ / arquivo).read_bytes()).hexdigest()[:8]
-
-
-def data_por_extenso(iso):
-    d = date.fromisoformat(iso)
-    return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
-
-
-# Componentes gerados ---------------------------------------------------------
-
-def montar_menu(ativo, raiz):
-    itens = []
-    for chave, rotulo, arquivo in MENU:
-        atual = ' aria-current="page"' if chave == ativo else ""
-        itens.append(f'<a href="{raiz}{arquivo}"{atual}>{rotulo}</a>')
-    return "\n          ".join(itens)
-
-
-def carregar_artigos():
-    artigos = []
-    for caminho in sorted((FONTE / "blog").glob("*.html")):
-        meta, corpo = ler_documento(caminho)
-        meta["slug"] = caminho.stem
-        meta["corpo"] = corpo
-        artigos.append(meta)
-    return sorted(artigos, key=lambda a: a["data"], reverse=True)
-
-
-def cartao_artigo(artigo, raiz):
-    return f"""<article class="post-card">
-  <a class="post-card-capa" href="{raiz}blog/{artigo['slug']}.html" tabindex="-1" aria-hidden="true">
-    <img src="{raiz}assets/img/blog/{artigo['slug']}.webp" alt="" width="1200" height="675" loading="lazy" />
-  </a>
-  <div class="post-card-texto">
-    <p class="post-card-tema">{escape(artigo['tema'])}</p>
-    <h3><a href="{raiz}blog/{artigo['slug']}.html">{escape(artigo['titulo'])}</a></h3>
-    <p>{escape(artigo['resumo'])}</p>
-    <a class="post-card-mais" href="{raiz}blog/{artigo['slug']}.html">Leia mais <span aria-hidden="true">»</span></a>
-  </div>
-  <time datetime="{artigo['data']}">{data_por_extenso(artigo['data'])}</time>
-</article>"""
-
-
-def lista_artigos(artigos, raiz):
-    return "\n".join(cartao_artigo(a, raiz) for a in artigos)
-
-
-def secao_duvidas():
-    itens = []
-    for numero, q in enumerate(PERGUNTAS, 1):
-        tema = TEMAS[q["tema"]][0]
-        video = f"assets/videos/{q['slug']}"
-        respostas = "".join(f"<p>{escape(p)}</p>" for p in q["resposta"])
-        links = f'<a class="qa-nojs" href="{video}.mp4">Assistir ao vídeo</a>'
-        if q["link"]:
-            rotulo, url = q["link"]
-            externo = ' target="_blank" rel="noopener"' if url.startswith("http") else ""
-            links += f'<a href="{escape(url)}"{externo}>{escape(rotulo)}</a>'
-        roteiro = "".join(f"<li><strong>{escape(t)}.</strong> {escape(c)}</li>" for t, c in q["telas"])
-        itens.append(f"""<details class="qa" id="{q['slug']}" data-topic="{q['tema']}" data-video="{video}.mp4" data-poster="{video}.webp">
-  <summary>
-    <span class="qa-num" aria-hidden="true">{numero:02d}</span>
-    <span class="qa-q">{escape(q['pergunta'])}</span>
-    <span class="qa-meta">{escape(tema)} · <span class="qa-play" aria-hidden="true">▶</span> {q.get('duracao', '0:36')}</span>
-  </summary>
-  <div class="qa-body">
-    {respostas}
-    <p class="qa-links">{links}</p>
-    <details class="qa-transcript">
-      <summary>Ler a transcrição do vídeo</summary>
-      <ol>{roteiro}</ol>
-    </details>
-  </div>
-</details>""")
-    filtros = "".join(
-        f'<button type="button" data-topic="{chave}" aria-pressed="false">{escape(nome)}</button>'
-        for chave, (nome, _) in TEMAS.items()
+def _tags_de_recursos(raiz: str) -> dict:
+    css = ASSETS / "css" / "estilo.css"
+    scripts = "\n".join(
+        f'<script src="{raiz}assets/js/{nome}.js?v={_versao(ASSETS / "js" / f"{nome}.js")}" defer></script>'
+        for nome in SCRIPTS
     )
-    return preencher(parte("duvidas"), {
-        "total": len(PERGUNTAS),
-        "filtros": filtros,
-        "perguntas": "\n".join(itens),
-    })
+    return {"v_css": _versao(css), "scripts": scripts}
 
 
-def link_whatsapp(mensagem):
-    return "https://wa.me/5569992978268?text=" + quote(mensagem)
-
-
-def detalhes_servico(servico):
-    """Frase curta, público em etiquetas e forma de ajuda: comum à Home e à página de serviços."""
-    etiquetas = "".join(f"<li>{escape(item)}</li>" for item in servico["para_quem"])
-    mensagem = f"Olá! Vim pelo site e gostaria de falar sobre {servico['nome']}."
-    return f"""<p class="servico-resumo">{escape(servico['resumo'])}</p>
-<p class="servico-rotulo">Para quem é</p>
-<ul class="servico-etiquetas">{etiquetas}</ul>
-<p class="servico-ajuda"><strong>Como ajudamos:</strong> {escape(servico['como_ajudamos'])}</p>
-<div class="servico-video" hidden></div>
-<p class="servico-acoes">
-  <a class="button" href="duvidas.html#{servico['video']}" data-video-inline="assets/videos/{servico['video']}.mp4" data-poster="assets/videos/{servico['video']}.webp">
-    <span aria-hidden="true">▶</span> Assistir vídeo explicativo
-  </a>
-  <a class="button button-outline" href="{escape(link_whatsapp(mensagem))}" target="_blank" rel="noopener">
-    Falar sobre o meu caso
-  </a>
-</p>"""
-
-
-def servicos_home():
-    cards = []
-    for servico in SERVICOS:
-        cards.append(f"""<details class="servico-card" name="servicos">
-  <summary>
-    <h3>{escape(servico['nome'])}</h3>
-    <span class="servico-card-sinal" aria-hidden="true"></span>
-  </summary>
-  <div class="servico-card-corpo">
-    {detalhes_servico(servico)}
-  </div>
-</details>""")
-    return '<div class="servicos-resumo">\n' + "\n".join(cards) + "\n</div>"
-
-
-def servicos_detalhes():
-    indice = "".join(f'<a href="#{s["slug"]}">{escape(s["nome"])}</a>' for s in SERVICOS)
-    artigos = "".join(f"""<article class="servico" id="{s['slug']}">
-  <h2>{escape(s['nome'])}</h2>
-  {detalhes_servico(s)}
-</article>""" for s in SERVICOS)
-    return f'<nav class="servicos-indice" aria-label="Serviços nesta página">{indice}</nav>\n{artigos}'
-
-
-# Montagem ---------------------------------------------------------------------
-
-def montar(meta, conteudo, raiz, caminho_saida, extras):
+def valores_comuns(destino, raiz: str, ativo: str = "") -> dict:
+    """Marcadores disponíveis em todas as partes e páginas."""
     valores = {
         "raiz": raiz,
-        "url": URL_SITE + caminho_saida,
-        "titulo_pagina": meta.get("titulo_pagina") or f"{meta['titulo']} | Fernandes &amp; Sá Advocacia",
-        "descricao": meta["descricao"],
-        "imagem": URL_SITE + meta.get("imagem", "assets/img/compartilhar.webp"),
-        "menu": montar_menu(meta.get("menu", ""), raiz),
+        "assets": destino.assets(raiz),
+        "menu": menu(destino, raiz, ativo),
         "ano": date.today().year,
-        "v_css": versao("assets/css/estilo.css"),
-        "v_menu": versao("assets/js/menu.js"),
-        "v_capa": versao("assets/js/capa.js"),
-        "v_servicos": versao("assets/js/servicos.js"),
-        "v_noticias": versao("assets/js/noticias.js"),
-        "v_duvidas": versao("assets/js/duvidas.js"),
-        "v_horario": versao("assets/js/horario.js"),
-        **extras,
+        "escritorio": ESCRITORIO.nome,
+        "escritorio_html": escape(ESCRITORIO.nome),
+        "whatsapp_url": escape(ESCRITORIO.whatsapp_url()),
+        "whatsapp_duvida_url": escape(ESCRITORIO.whatsapp_url("Olá! Vim pelo site e tenho uma dúvida previdenciária.")),
+        "whatsapp_artigo_url": escape(
+            ESCRITORIO.whatsapp_url("Olá! Li o artigo do blog e gostaria de conversar sobre o meu caso.")
+        ),
+        "whatsapp_exibicao": ESCRITORIO.whatsapp_exibicao,
+        "email": escape(ESCRITORIO.email),
+        "instagram_url": escape(ESCRITORIO.instagram_url),
+        "instagram_usuario": ESCRITORIO.instagram_usuario,
+        "rota_google_maps": escape(ESCRITORIO.rota_google_maps),
+        "rota_waze": escape(ESCRITORIO.rota_waze),
+        "mapa_incorporado": escape(ESCRITORIO.mapa_incorporado),
+        "hospedagem": HOSPEDAGEM,
+        **links_das_paginas(destino, raiz),
+        **icones(),
     }
+    valores["mapa"] = preencher(parte("mapa"), valores)
+    valores["mapa_botoes"] = preencher(parte("mapa-botoes"), valores)
+    valores["servicos_em_cards"] = componentes.servicos_em_cards(destino, raiz)
+    valores["servicos_completos"] = componentes.servicos_completos(destino, raiz)
+    valores["duvidas"] = componentes.secao_duvidas(destino, raiz, valores)
+    return valores
+
+
+def _montar_pagina(meta: dict, conteudo: str, raiz: str, caminho: str, extras: dict) -> str:
+    valores = {**valores_comuns(DESTINO, raiz, meta.get("menu", "")), **_tags_de_recursos(raiz), **extras}
+    valores.update(
+        url=URL_SITE + caminho,
+        titulo_pagina=meta.get("titulo_pagina") or f"{meta['titulo']} | {escape(ESCRITORIO.nome)}",
+        descricao=meta["descricao"],
+        imagem=URL_SITE + meta.get("imagem", "assets/img/compartilhar.webp"),
+        dados_estruturados=componentes.dados_estruturados(),
+    )
     valores["capa"] = preencher(parte("capa-pagina"), {**valores, **meta}) if meta.get("capa") else ""
     valores["conteudo"] = preencher(conteudo, valores)
-    html = preencher(parte("base"), {**valores, "cabecalho": preencher(parte("cabecalho"), valores),
-                                     "rodape": preencher(parte("rodape"), valores)})
-    destino = RAIZ / caminho_saida
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(html + "\n", encoding="utf-8")
-    print("ok", caminho_saida)
+    valores["cabecalho"] = preencher(parte("cabecalho"), valores)
+    valores["rodape"] = preencher(parte("rodape"), valores)
+    return preencher(parte("base"), valores) + "\n"
 
 
-def main():
+def carregar_artigos() -> list[dict]:
+    artigos = [{**doc.meta, "slug": doc.caminho.stem, "corpo": doc.corpo} for doc in documentos("blog")]
+    return sorted(artigos, key=lambda artigo: artigo["data"], reverse=True)
+
+
+def construir_site(saida: Path = RAIZ) -> list[Path]:
+    """Gera todas as páginas em `saida` e devolve os arquivos criados."""
     artigos = carregar_artigos()
-    extras = {
-        "duvidas": secao_duvidas(),
-        "mapa": parte("mapa"),
-        "mapa_botoes": parte("mapa-botoes"),
-        "servicos_home": servicos_home(),
-        "servicos_detalhes": servicos_detalhes(),
+    gerados = []
+
+    def gravar(caminho: str, html: str) -> None:
+        arquivo = saida / caminho
+        arquivo.parent.mkdir(parents=True, exist_ok=True)
+        arquivo.write_text(html, encoding="utf-8")
+        gerados.append(arquivo)
+
+    listas = {
+        "ultimas_noticias": componentes.lista_artigos(artigos[:3], ""),
+        "todos_artigos": componentes.lista_artigos(artigos, ""),
     }
+    for pagina in documentos("paginas"):
+        gravar(pagina.caminho.name, _montar_pagina(pagina.meta, pagina.corpo, "", pagina.caminho.name, listas))
 
-    for caminho in sorted((FONTE / "paginas").glob("*.html")):
-        meta, conteudo = ler_documento(caminho)
-        extras["ultimas_noticias"] = lista_artigos(artigos[:3], "")
-        extras["todos_artigos"] = lista_artigos(artigos, "")
-        montar(meta, conteudo, "", caminho.name, extras)
-
-    modelo_artigo = parte("artigo")
     for artigo in artigos:
+        caminho = f"blog/{artigo['slug']}.html"
         outros = [a for a in artigos if a["slug"] != artigo["slug"]][:2]
-        conteudo = preencher(modelo_artigo, {
+        extras = {
             **artigo,
-            "raiz": "../",
-            "data_extenso": data_por_extenso(artigo["data"]),
-            "relacionados": lista_artigos(outros, "../"),
-        })
+            "data_extenso": componentes.data_por_extenso(artigo["data"]),
+            "imagem_destaque": componentes.capa_do_artigo(artigo["slug"], "../"),
+            "relacionados": componentes.lista_artigos(outros, "../"),
+        }
         meta = {
             **artigo,
             "menu": "blog",
@@ -272,7 +125,24 @@ def main():
             "chamada": artigo["resumo"],
             "descricao": artigo["resumo"],
         }
-        montar(meta, conteudo, "../", f"blog/{artigo['slug']}.html", extras)
+        gravar(caminho, _montar_pagina(meta, parte("artigo"), "../", caminho, extras))
+
+    if saida.resolve() != RAIZ.resolve():
+        for item in ARQUIVOS_PUBLICOS:
+            origem = RAIZ / item
+            if origem.is_dir():
+                shutil.copytree(origem, saida / item, dirs_exist_ok=True)
+            elif origem.exists():
+                shutil.copy2(origem, saida / item)
+    return gerados
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Monta o site estático a partir de fonte/.")
+    parser.add_argument("--saida", type=Path, default=RAIZ, help="Pasta de destino (padrão: raiz do projeto).")
+    args = parser.parse_args()
+    gerados = construir_site(args.saida.resolve())
+    print(f"{len(gerados)} páginas geradas em {args.saida}")
 
 
 if __name__ == "__main__":

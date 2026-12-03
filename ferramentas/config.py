@@ -1,0 +1,95 @@
+"""Configuração central: caminhos do projeto, dados do escritório e menu.
+
+Valores que mudam por ambiente (como a URL pública) vêm do arquivo `.env`.
+Veja `.env.example`.
+"""
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+from urllib.parse import quote
+
+RAIZ = Path(__file__).resolve().parents[1]
+FONTE = RAIZ / "fonte"
+ASSETS = RAIZ / "assets"
+DIST = RAIZ / "dist"
+
+
+def _carregar_env(arquivo: Path = RAIZ / ".env") -> None:
+    """Lê pares CHAVE=valor do .env sem sobrescrever variáveis já definidas."""
+    if not arquivo.exists():
+        return
+    for linha in arquivo.read_text(encoding="utf-8").splitlines():
+        linha = linha.strip()
+        if not linha or linha.startswith("#") or "=" not in linha:
+            continue
+        chave, valor = linha.split("=", 1)
+        os.environ.setdefault(chave.strip(), valor.strip().strip("\"'"))
+
+
+_carregar_env()
+
+URL_SITE = os.environ.get("SITE_URL", "https://jonnathaleite.github.io/fernandes-sa-esboco/")
+URL_SITE = URL_SITE.rstrip("/") + "/"
+# Citado na política de privacidade (seção "Com quem compartilhamos").
+HOSPEDAGEM = os.environ.get("HOSPEDAGEM", "GitHub Pages (GitHub, Inc.)")
+
+
+@dataclass(frozen=True)
+class Escritorio:
+    nome: str = "Fernandes & Sá Advocacia"
+    whatsapp: str = "5569992978268"
+    whatsapp_exibicao: str = "(69) 99297-8268"
+    email: str = "advocaciafernandesesa@gmail.com"
+    instagram_usuario: str = "fernandesesa.adv"
+    rua: str = "Rua Raimundo Alves de Abreu da Silva, 255"
+    bairro: str = "Centro"
+    cidade: str = "Ji-Paraná"
+    uf: str = "RO"
+    cep: str = "76900-020"
+    abre: str = "08:00"
+    fecha: str = "18:00"
+
+    @property
+    def instagram_url(self) -> str:
+        return f"https://www.instagram.com/{self.instagram_usuario}/"
+
+    @property
+    def endereco_completo(self) -> str:
+        return f"{self.rua}, {self.bairro}, {self.cidade} - {self.uf}, {self.cep}"
+
+    def whatsapp_url(self, mensagem: str = "Olá! Vim pelo site e gostaria de agendar um atendimento.") -> str:
+        return f"https://wa.me/{self.whatsapp}?text={quote(mensagem)}"
+
+    @property
+    def rota_google_maps(self) -> str:
+        return f"https://www.google.com/maps/dir/?api=1&destination={quote(self.endereco_completo)}"
+
+    @property
+    def rota_waze(self) -> str:
+        return f"https://waze.com/ul?q={quote(self.endereco_completo)}&navigate=yes"
+
+    @property
+    def mapa_incorporado(self) -> str:
+        return f"https://maps.google.com/maps?q={quote(self.endereco_completo)}&z=16&output=embed"
+
+
+ESCRITORIO = Escritorio()
+
+# Chave, rótulo, arquivo no site estático e caminho no WordPress.
+MENU = [
+    ("inicio", "Home", "index.html", "/"),
+    ("servicos", "Nossos serviços", "servicos.html", "/servicos/"),
+    ("profissionais", "Profissionais", "profissionais.html", "/profissionais/"),
+    ("duvidas", "Dúvidas em vídeo", "duvidas.html", "/duvidas/"),
+    ("blog", "Blog", "blog.html", "/blog/"),
+    ("contato", "Contato", "contato.html", "/contato/"),
+]
+
+# Páginas fora do menu, mas com endereço próprio.
+PAGINAS_EXTRAS = [
+    ("privacidade", "privacidade.html", "/privacidade/"),
+    ("cookies", "cookies.html", "/cookies/"),
+]
+
+SCRIPTS = ["menu", "capa", "servicos", "noticias", "duvidas", "horario"]

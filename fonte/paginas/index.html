@@ -8,16 +8,12 @@ menu: inicio
   <div class="capa-inicio-midia" data-capa aria-hidden="true">
     <div
       class="capa-slide is-ativo"
-      style="background-image: url('{{ raiz }}assets/img/arquitetura.webp')"></div>
-    <div
-      class="capa-slide"
-      style="background-image: url('{{ raiz }}assets/img/documentos.webp')"></div>
-    <div
-      class="capa-slide"
-      style="background-image: url('{{ raiz }}assets/img/servicos.webp')"></div>
+      style="background-image: url('{{ assets }}img/arquitetura.webp')"></div>
+    <div class="capa-slide" style="background-image: url('{{ assets }}img/documentos.webp')"></div>
+    <div class="capa-slide" style="background-image: url('{{ assets }}img/servicos.webp')"></div>
     <!--
       Vídeo institucional: coloque o arquivo em assets/videos/ e adicione aqui, por exemplo
-      <video class="capa-slide" src="{{ raiz }}assets/videos/institucional.mp4" muted playsinline preload="metadata"></video>
+      <video class="capa-slide" src="{{ assets }}videos/institucional.mp4" muted playsinline preload="metadata"></video>
       O vídeo toca sem som e, ao terminar, o banner segue para o próximo slide.
     -->
   </div>
@@ -29,17 +25,13 @@ menu: inicio
       atendimento próximo do primeiro contato até a decisão final.
     </p>
     <div class="capa-inicio-acoes">
-      <a class="button button-claro" href="{{ raiz }}servicos.html">Conheça nossos serviços</a>
+      <a class="button button-claro" href="{{ url_servicos }}">Conheça nossos serviços</a>
       <a
         class="button button-contorno-claro"
-        href="https://wa.me/5569992978268?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento."
+        href="{{ whatsapp_url }}"
         target="_blank"
         rel="noopener">
-        <svg class="icone icone-whatsapp" aria-hidden="true" viewBox="0 0 24 24">
-          <path
-            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-        </svg>
-        Fale pelo WhatsApp
+        {{ icone_whatsapp }} Fale pelo WhatsApp
       </a>
     </div>
     <div class="capa-controles" data-capa-controles hidden>
@@ -63,7 +55,7 @@ menu: inicio
       na Justiça, quando necessária.
     </p>
   </div>
-  {{ servicos_home }}
+  {{ servicos_em_cards }}
 </section>
 
 <section class="como-trabalhamos" aria-labelledby="processo-titulo">
@@ -75,12 +67,7 @@ menu: inicio
     </h2>
     <ol class="etapas">
       <li class="etapa" tabindex="0">
-        <span class="etapa-icone" aria-hidden="true">
-          <svg class="icone icone-whatsapp" aria-hidden="true" viewBox="0 0 24 24">
-            <path
-              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-          </svg>
-        </span>
+        <span class="etapa-icone" aria-hidden="true"> {{ icone_whatsapp }} </span>
         <h3>Você conta sua história</h3>
         <p>Ouvimos você e olhamos seus documentos com calma.</p>
       </li>
@@ -117,29 +104,29 @@ menu: inicio
         As perguntas que mais chegam ao escritório, explicadas em vídeos curtos e com resumo
         escrito.
       </p>
-      <a class="button button-claro" href="{{ raiz }}duvidas.html">Ver todas as dúvidas</a>
+      <a class="button button-claro" href="{{ url_duvidas }}">Ver todas as dúvidas</a>
     </div>
     <ul class="destaque-duvidas-lista">
       <li>
-        <a href="{{ raiz }}duvidas.html#tempo-de-contribuicao">
+        <a href="{{ url_duvidas }}#tempo-de-contribuicao">
           <span aria-hidden="true">▶</span>
           Quanto tempo preciso contribuir para me aposentar?
         </a>
       </li>
       <li>
-        <a href="{{ raiz }}duvidas.html#bpc">
+        <a href="{{ url_duvidas }}#bpc">
           <span aria-hidden="true">▶</span>
           O BPC é uma aposentadoria?
         </a>
       </li>
       <li>
-        <a href="{{ raiz }}duvidas.html#pedido-negado">
+        <a href="{{ url_duvidas }}#pedido-negado">
           <span aria-hidden="true">▶</span>
           O que fazer se o INSS negar meu pedido?
         </a>
       </li>
       <li>
-        <a href="{{ raiz }}duvidas.html#acumular-beneficios">
+        <a href="{{ url_duvidas }}#acumular-beneficios">
           <span aria-hidden="true">▶</span>
           Posso receber mais de um benefício ao mesmo tempo?
         </a>
@@ -155,17 +142,8 @@ menu: inicio
       Acompanhe dicas sobre benefícios, prazos e novidades do INSS no nosso perfil.
     </p>
   </div>
-  <a
-    class="button"
-    href="https://www.instagram.com/fernandesesa.adv/"
-    target="_blank"
-    rel="noopener">
-    <svg class="icone" aria-hidden="true" viewBox="0 0 24 24">
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none" />
-    </svg>
-    Seguir @fernandesesa.adv
+  <a class="button" href="{{ instagram_url }}" target="_blank" rel="noopener">
+    {{ icone_instagram }} Seguir @fernandesesa.adv
   </a>
 </section>
 
@@ -178,7 +156,7 @@ menu: inicio
   <div class="post-grid post-grid-carrossel">{{ ultimas_noticias }}</div>
   <p class="carrossel-dica" aria-hidden="true">Arraste para o lado para ver mais</p>
   <p class="noticias-todas">
-    <a class="button button-outline" href="{{ raiz }}blog.html">Ver todos os artigos</a>
+    <a class="button button-outline" href="{{ url_blog }}">Ver todos os artigos</a>
   </p>
 </section>
 
@@ -205,16 +183,8 @@ menu: inicio
       <div>
         <dt>WhatsApp</dt>
         <dd>
-          <a
-            class="button button-small"
-            href="https://wa.me/5569992978268?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento."
-            target="_blank"
-            rel="noopener">
-            <svg class="icone icone-whatsapp" aria-hidden="true" viewBox="0 0 24 24">
-              <path
-                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-            </svg>
-            (69) 99297-8268
+          <a class="button button-small" href="{{ whatsapp_url }}" target="_blank" rel="noopener">
+            {{ icone_whatsapp }} {{ whatsapp_exibicao }}
           </a>
         </dd>
       </div>

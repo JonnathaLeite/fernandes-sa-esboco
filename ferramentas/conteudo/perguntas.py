@@ -1,9 +1,10 @@
 """Perguntas frequentes respondidas em vídeo.
 
 Cada pergunta tem: tema, título, resposta escrita (para a página),
-três telas do vídeo (título curto, texto) e um link oficial opcional.
-Depois de editar, rode `python ferramentas/videos/gerar_videos.py` para refazer os vídeos
-e atualize o texto correspondente na seção #duvidas do index.html.
+três telas do vídeo (título curto, texto) e um link opcional.
+Links internos usam `pagina:<chave>#ancora` ou `artigo:<slug>`; externos, a URL completa.
+Depois de editar, refaça os vídeos (`python -m ferramentas.videos.gerar`) e o site
+(`python -m ferramentas.site.construir`).
 """
 
 TEMAS = {
@@ -22,9 +23,18 @@ PERGUNTAS = [
             "O tempo mínimo de contribuição é de 15 anos para mulheres e de 20 anos para homens, ou 15 anos para os homens que já contribuíam antes da reforma. Trabalhadores rurais, professores e quem já era segurado antes de 13/11/2019 podem ter regras próprias ou de transição.",
         ],
         "telas": [
-            ("A regra geral", "Desde a reforma de 2019, a regra geral pede 62 anos de idade para mulheres e 65 para homens."),
-            ("Tempo mínimo", "Mulheres precisam de 15 anos de contribuição. Homens, de 20 anos, ou 15 se já contribuíam antes da reforma."),
-            ("Regras próprias", "Trabalhadores rurais, professores e quem já contribuía antes de 2019 podem ter regras próprias ou de transição."),
+            (
+                "A regra geral",
+                "Desde a reforma de 2019, a regra geral pede 62 anos de idade para mulheres e 65 para homens.",
+            ),
+            (
+                "Tempo mínimo",
+                "Mulheres precisam de 15 anos de contribuição. Homens, de 20 anos, ou 15 se já contribuíam antes da reforma.",
+            ),
+            (
+                "Regras próprias",
+                "Trabalhadores rurais, professores e quem já contribuía antes de 2019 podem ter regras próprias ou de transição.",
+            ),
         ],
         "link": ("Simular aposentadoria no Meu INSS", "https://www.gov.br/pt-br/servicos/simular-aposentadoria"),
     },
@@ -37,11 +47,20 @@ PERGUNTAS = [
             "Revise vínculos, salários e contribuições no CNIS e reúna os comprovantes dos períodos que precisam ser demonstrados, inclusive os de atividade rural, quando for o caso.",
         ],
         "telas": [
-            ("Revise o CNIS", "Confira se o extrato tem todos os vínculos, salários e contribuições que você espera encontrar."),
-            ("Simule no Meu INSS", "A opção Simular Aposentadoria mostra uma estimativa com base nos dados que o INSS já tem."),
-            ("Separe os documentos", "Reúna carteira de trabalho, carnês e comprovantes dos períodos que faltam ou estão errados no sistema."),
+            (
+                "Revise o CNIS",
+                "Confira se o extrato tem todos os vínculos, salários e contribuições que você espera encontrar.",
+            ),
+            (
+                "Simule no Meu INSS",
+                "A opção Simular Aposentadoria mostra uma estimativa com base nos dados que o INSS já tem.",
+            ),
+            (
+                "Separe os documentos",
+                "Reúna carteira de trabalho, carnês e comprovantes dos períodos que faltam ou estão errados no sistema.",
+            ),
         ],
-        "link": ("Leia: o que mudou nas regras de transição em 2026", "blog/regras-de-transicao-2026.html"),
+        "link": ("Leia: o que mudou nas regras de transição em 2026", "artigo:regras-de-transicao-2026"),
     },
     {
         "slug": "contribuir-mais",
@@ -53,10 +72,19 @@ PERGUNTAS = [
         ],
         "telas": [
             ("Como é o cálculo", "O valor parte da média de todos os salários de contribuição desde julho de 1994."),
-            ("O percentual", "Na regra geral, são 60% da média, mais 2% por ano que passar de 20 anos de contribuição (15 para mulheres)."),
-            ("Os limites", "O valor fica entre o salário mínimo e o teto do INSS. Simule antes de aumentar a contribuição."),
+            (
+                "O percentual",
+                "Na regra geral, são 60% da média, mais 2% por ano que passar de 20 anos de contribuição (15 para mulheres).",
+            ),
+            (
+                "Os limites",
+                "O valor fica entre o salário mínimo e o teto do INSS. Simule antes de aumentar a contribuição.",
+            ),
         ],
-        "link": ("Regras de cálculo na Emenda Constitucional 103", "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc103.htm"),
+        "link": (
+            "Regras de cálculo na Emenda Constitucional 103",
+            "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc103.htm",
+        ),
     },
     {
         "slug": "carencia",
@@ -67,9 +95,15 @@ PERGUNTAS = [
             "Tempo de contribuição é a soma dos períodos reconhecidos pelo INSS. Um mesmo período pode contar como tempo de contribuição e ter tratamento diferente para a carência, por isso vale analisar o histórico com cuidado.",
         ],
         "telas": [
-            ("Carência", "É o número mínimo de contribuições mensais que alguns benefícios exigem. Na aposentadoria por idade, são 180."),
+            (
+                "Carência",
+                "É o número mínimo de contribuições mensais que alguns benefícios exigem. Na aposentadoria por idade, são 180.",
+            ),
             ("Tempo de contribuição", "É a soma de todos os períodos que o INSS reconhece para fins de aposentadoria."),
-            ("Nem sempre são iguais", "Alguns períodos contam como tempo, mas não como carência. Por isso é importante analisar o histórico."),
+            (
+                "Nem sempre são iguais",
+                "Alguns períodos contam como tempo, mas não como carência. Por isso é importante analisar o histórico.",
+            ),
         ],
         "link": None,
     },
@@ -82,11 +116,23 @@ PERGUNTAS = [
             "Também é preciso ter qualidade de segurado e, em regra, 12 contribuições de carência. Acidentes de qualquer natureza e algumas doenças graves previstas em lei dispensam a carência.",
         ],
         "telas": [
-            ("Não é a doença em si", "O que garante o benefício é a incapacidade para o trabalho, comprovada na perícia do INSS."),
-            ("Outros requisitos", "Também é preciso ter qualidade de segurado e, em regra, 12 contribuições de carência."),
-            ("Quando não há carência", "Acidentes de qualquer natureza e algumas doenças graves previstas em lei dispensam a carência."),
+            (
+                "Não é a doença em si",
+                "O que garante o benefício é a incapacidade para o trabalho, comprovada na perícia do INSS.",
+            ),
+            (
+                "Outros requisitos",
+                "Também é preciso ter qualidade de segurado e, em regra, 12 contribuições de carência.",
+            ),
+            (
+                "Quando não há carência",
+                "Acidentes de qualquer natureza e algumas doenças graves previstas em lei dispensam a carência.",
+            ),
         ],
-        "link": ("Requisitos do benefício por incapacidade no INSS", "https://www.gov.br/inss/pt-br/direitos-e-deveres/beneficios-por-incapacidade/auxilio-por-incapacidade-temporaria"),
+        "link": (
+            "Requisitos do benefício por incapacidade no INSS",
+            "https://www.gov.br/inss/pt-br/direitos-e-deveres/beneficios-por-incapacidade/auxilio-por-incapacidade-temporaria",
+        ),
     },
     {
         "slug": "acumular-beneficios",
@@ -98,10 +144,19 @@ PERGUNTAS = [
         ],
         "telas": [
             ("Depende da combinação", "Alguns benefícios podem ser recebidos juntos. Outros são proibidos por lei."),
-            ("Aposentadoria e pensão", "Podem ser recebidas juntas: a mais vantajosa é paga por inteiro e a outra, com redução por faixas."),
-            ("Combinações proibidas", "Auxílio-acidente não se acumula com aposentadoria. O BPC, em regra, não se acumula com outro benefício."),
+            (
+                "Aposentadoria e pensão",
+                "Podem ser recebidas juntas: a mais vantajosa é paga por inteiro e a outra, com redução por faixas.",
+            ),
+            (
+                "Combinações proibidas",
+                "Auxílio-acidente não se acumula com aposentadoria. O BPC, em regra, não se acumula com outro benefício.",
+            ),
         ],
-        "link": ("Regras de acumulação no INSS", "https://www.gov.br/inss/pt-br/noticias/conheca-os-beneficios-que-podem-ser-acumulados"),
+        "link": (
+            "Regras de acumulação no INSS",
+            "https://www.gov.br/inss/pt-br/noticias/conheca-os-beneficios-que-podem-ser-acumulados",
+        ),
     },
     {
         "slug": "bpc",
@@ -113,10 +168,19 @@ PERGUNTAS = [
         ],
         "telas": [
             ("Não é aposentadoria", "O BPC/LOAS é um benefício assistencial e não exige contribuições ao INSS."),
-            ("Quem pode receber", "Pessoas a partir de 65 anos e pessoas com deficiência de qualquer idade, em família de baixa renda."),
-            ("Diferenças importantes", "O BPC não paga 13º e não gera pensão por morte. O CadÚnico precisa estar atualizado."),
+            (
+                "Quem pode receber",
+                "Pessoas a partir de 65 anos e pessoas com deficiência de qualquer idade, em família de baixa renda.",
+            ),
+            (
+                "Diferenças importantes",
+                "O BPC não paga 13º e não gera pensão por morte. O CadÚnico precisa estar atualizado.",
+            ),
         ],
-        "link": ("Critérios do BPC no gov.br", "https://www.gov.br/mds/pt-br/acoes-e-programas/suas/beneficios-assistenciais/beneficio-assistencial-ao-idoso-e-a-pessoa-com-deficiencia-bpc"),
+        "link": (
+            "Critérios do BPC no gov.br",
+            "https://www.gov.br/mds/pt-br/acoes-e-programas/suas/beneficios-assistenciais/beneficio-assistencial-ao-idoso-e-a-pessoa-com-deficiencia-bpc",
+        ),
     },
     {
         "slug": "conferir-cnis",
@@ -128,10 +192,16 @@ PERGUNTAS = [
         ],
         "telas": [
             ("Baixe o extrato", "No Meu INSS, busque Extrato de Contribuição (CNIS) e salve uma cópia."),
-            ("Confira cada período", "Compare vínculos e datas com a carteira de trabalho. Confira também salários e recolhimentos."),
-            ("Separe os comprovantes", "Se faltar vínculo ou pagamento, anote o período e reúna os documentos que comprovam a informação."),
+            (
+                "Confira cada período",
+                "Compare vínculos e datas com a carteira de trabalho. Confira também salários e recolhimentos.",
+            ),
+            (
+                "Separe os comprovantes",
+                "Se faltar vínculo ou pagamento, anote o período e reúna os documentos que comprovam a informação.",
+            ),
         ],
-        "link": ("Conheça o serviço de revisão e planejamento", "servicos.html#revisoes"),
+        "link": ("Conheça o serviço de revisão e planejamento", "pagina:servicos#revisoes"),
     },
     {
         "slug": "acompanhar-pedido",
@@ -142,8 +212,14 @@ PERGUNTAS = [
             "Ali você vê o andamento, as exigências e o prazo para respondê-las. Quando sair a decisão, leia a comunicação para entender o resultado e o motivo.",
         ],
         "telas": [
-            ("Abra Consultar Pedidos", "Entre no Meu INSS com sua conta gov.br e abra os detalhes do seu requerimento."),
-            ("Leia as exigências", "Se o INSS pedir algum documento, confira exatamente o que foi solicitado e o prazo para responder."),
+            (
+                "Abra Consultar Pedidos",
+                "Entre no Meu INSS com sua conta gov.br e abra os detalhes do seu requerimento.",
+            ),
+            (
+                "Leia as exigências",
+                "Se o INSS pedir algum documento, confira exatamente o que foi solicitado e o prazo para responder.",
+            ),
             ("Consulte a decisão", "Quando sair a decisão, abra a comunicação para ler o resultado e o motivo."),
         ],
         "link": ("Acessar o Meu INSS", "https://meu.inss.gov.br/"),
@@ -158,9 +234,22 @@ PERGUNTAS = [
         ],
         "telas": [
             ("Leia o motivo", "Abra a carta de decisão no Meu INSS e veja exatamente por que o pedido foi negado."),
-            ("Atenção ao prazo", "O recurso ao Conselho de Recursos da Previdência Social deve ser feito em até 30 dias da ciência da decisão."),
-            ("Outros caminhos", "Conforme o caso, cabe um novo pedido com mais documentos ou uma ação na Justiça Federal."),
+            (
+                "Atenção ao prazo",
+                "O recurso ao Conselho de Recursos da Previdência Social deve ser feito em até 30 dias da ciência da decisão.",
+            ),
+            (
+                "Outros caminhos",
+                "Conforme o caso, cabe um novo pedido com mais documentos ou uma ação na Justiça Federal.",
+            ),
         ],
-        "link": ("Serviço oficial de recurso ao INSS", "https://www.gov.br/pt-br/servicos/apresentar-recurso-ordinario-inicial"),
+        "link": (
+            "Serviço oficial de recurso ao INSS",
+            "https://www.gov.br/pt-br/servicos/apresentar-recurso-ordinario-inicial",
+        ),
     },
 ]
+
+DURACAO_PADRAO = "0:36"
+for _pergunta in PERGUNTAS:
+    _pergunta.setdefault("duracao", DURACAO_PADRAO)
