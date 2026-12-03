@@ -1,119 +1,122 @@
 // Central de dúvidas em vídeo.
 // Computador: lista à esquerda e vídeo à direita. Celular: o vídeo abre dentro da pergunta.
 (() => {
-  const section = document.querySelector('.qa-section');
-  if (!section) return;
+  const secao = document.querySelector('.qa-section');
+  if (!secao) return;
 
-  const items = Array.from(section.querySelectorAll('details.qa'));
-  const topics = section.querySelector('.qa-topics');
-  const stage = section.querySelector('.qa-stage');
-  const player = stage.querySelector('.qa-player');
-  const copy = stage.querySelector('.qa-stage-copy');
+  const perguntas = Array.from(secao.querySelectorAll('details.qa'));
+  const filtros = secao.querySelector('.qa-topics');
+  const palco = secao.querySelector('.qa-stage');
+  const player = palco.querySelector('.qa-player');
+  const textoDoPalco = palco.querySelector('.qa-stage-copy');
   const video = player.querySelector('video');
-  const wide = window.matchMedia('(min-width: 900px)');
-  let current;
+  const telaLarga = window.matchMedia('(min-width: 900px)');
+  const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let atual;
 
-  section.classList.add('qa-js');
-  topics.hidden = false;
+  secao.classList.add('qa-js');
+  filtros.hidden = false;
 
-  function fillStage(item) {
-    const title = document.createElement('h3');
-    title.textContent = item.querySelector('.qa-q').textContent;
-    const body = item.querySelector('.qa-body').cloneNode(true);
-    body.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
-    copy.replaceChildren(title, ...body.childNodes);
+  function preencherPalco(pergunta) {
+    const titulo = document.createElement('h3');
+    titulo.textContent = pergunta.querySelector('.qa-q').textContent;
+    const corpo = pergunta.querySelector('.qa-body').cloneNode(true);
+    corpo.querySelectorAll('[id]').forEach((elemento) => elemento.removeAttribute('id'));
+    textoDoPalco.replaceChildren(titulo, ...corpo.childNodes);
   }
 
-  function layout() {
-    if (!current) return;
-    if (wide.matches) {
-      stage.hidden = false;
-      stage.prepend(player);
-      fillStage(current);
-      items.forEach((item) => {
-        item.open = false;
+  function posicionarPlayer() {
+    if (!atual) return;
+    if (telaLarga.matches) {
+      palco.hidden = false;
+      palco.prepend(player);
+      preencherPalco(atual);
+      perguntas.forEach((pergunta) => {
+        pergunta.open = false;
       });
     } else {
-      stage.hidden = true;
-      items.forEach((item) => {
-        item.open = item === current;
+      palco.hidden = true;
+      perguntas.forEach((pergunta) => {
+        pergunta.open = pergunta === atual;
       });
-      current.querySelector('.qa-body').prepend(player);
+      atual.querySelector('.qa-body').prepend(player);
     }
   }
 
-  function select(item, play) {
-    const changed = item !== current;
-    current = item;
-    items.forEach((other) => {
-      other.classList.toggle('is-active', other === item);
-      other.querySelector('summary').setAttribute('aria-current', String(other === item));
+  function selecionar(pergunta, tocar) {
+    const mudou = pergunta !== atual;
+    atual = pergunta;
+    perguntas.forEach((outra) => {
+      outra.classList.toggle('is-active', outra === pergunta);
+      outra.querySelector('summary').setAttribute('aria-current', String(outra === pergunta));
     });
-    if (changed) {
+    if (mudou) {
       video.pause();
-      video.poster = item.dataset.poster;
-      video.src = item.dataset.video;
+      video.poster = pergunta.dataset.poster;
+      video.src = pergunta.dataset.video;
     }
-    layout();
-    if (play) video.play().catch(() => {});
+    posicionarPlayer();
+    if (tocar) video.play().catch(() => {});
   }
 
-  function collapse() {
+  function recolher() {
     video.pause();
-    current.open = false;
-    current.classList.remove('is-active');
-    current = undefined;
+    atual.open = false;
+    atual.classList.remove('is-active');
+    atual = undefined;
   }
 
-  items.forEach((item) => {
-    item.querySelector(':scope > summary').addEventListener('click', (event) => {
-      event.preventDefault();
-      if (!wide.matches && item === current && item.open) {
-        collapse();
+  perguntas.forEach((pergunta) => {
+    pergunta.querySelector(':scope > summary').addEventListener('click', (evento) => {
+      evento.preventDefault();
+      if (!telaLarga.matches && pergunta === atual && pergunta.open) {
+        recolher();
         return;
       }
-      select(item, true);
-      if (!wide.matches) {
-        item.scrollIntoView({
+      selecionar(pergunta, true);
+      if (!telaLarga.matches) {
+        pergunta.scrollIntoView({
           block: 'start',
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-            ? 'auto'
-            : 'smooth',
+          behavior: reduzirMovimento.matches ? 'auto' : 'smooth',
         });
       }
     });
   });
 
-  topics.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-topic]');
-    if (!button) return;
-    const topic = button.dataset.topic;
-    topics
+  filtros.addEventListener('click', (evento) => {
+    const botao = evento.target.closest('[data-topic]');
+    if (!botao) return;
+    const tema = botao.dataset.topic;
+    filtros
       .querySelectorAll('[data-topic]')
-      .forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-    items.forEach((item) => {
-      item.hidden = topic !== 'todos' && item.dataset.topic !== topic;
+      .forEach((outro) => outro.setAttribute('aria-pressed', String(outro === botao)));
+    perguntas.forEach((pergunta) => {
+      pergunta.hidden = tema !== 'todos' && pergunta.dataset.topic !== tema;
     });
-    if (current && current.hidden) {
-      const first = items.find((item) => !item.hidden);
-      if (wide.matches) select(first, false);
-      else collapse();
+    if (atual && atual.hidden) {
+      if (telaLarga.matches)
+        selecionar(
+          perguntas.find((pergunta) => !pergunta.hidden),
+          false,
+        );
+      else recolher();
     }
   });
 
-  const onChange = () => {
-    if (wide.matches && !current)
-      select(
-        items.find((item) => !item.hidden),
+  const aoMudarLargura = () => {
+    if (telaLarga.matches && !atual)
+      selecionar(
+        perguntas.find((pergunta) => !pergunta.hidden),
         false,
       );
-    else layout();
+    else posicionarPlayer();
   };
-  if (typeof wide.addEventListener === 'function') wide.addEventListener('change', onChange);
-  else wide.addListener(onChange);
+  if (typeof telaLarga.addEventListener === 'function')
+    telaLarga.addEventListener('change', aoMudarLargura);
+  else telaLarga.addListener(aoMudarLargura);
 
-  // Abre direto a pergunta indicada no endereço (ex.: #bpc)
-  const fromHash = items.find((item) => `#${item.id}` === window.location.hash);
-  if (fromHash) select(fromHash, false);
-  else if (wide.matches) select(items[0], false);
+  // Abre direto a pergunta indicada no endereço (ex.: #bpc).
+  const indicada = perguntas.find((pergunta) => `#${pergunta.id}` === window.location.hash);
+  if (indicada) selecionar(indicada, false);
+  else if (telaLarga.matches) selecionar(perguntas[0], false);
 })();

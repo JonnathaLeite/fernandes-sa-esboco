@@ -31,13 +31,13 @@
   const diaUtil = (dia) => dia >= 1 && dia <= 5;
 
   function textoDoStatus({ dia, hora }) {
-    if (diaUtil(dia) && hora >= ABRE && hora < FECHA) return 'Aberto agora · até as 18h';
-    if (diaUtil(dia) && hora < ABRE) return 'Fechado agora · abre hoje às 8h';
+    if (diaUtil(dia) && hora >= ABRE && hora < FECHA) return `Aberto agora · até as ${FECHA}h`;
+    if (diaUtil(dia) && hora < ABRE) return `Fechado agora · abre hoje às ${ABRE}h`;
 
     let proximo = (dia + 1) % 7;
     while (!diaUtil(proximo)) proximo = (proximo + 1) % 7;
     const quando = proximo === (dia + 1) % 7 ? 'amanhã' : NOMES[proximo];
-    return `Fechado agora · abre ${quando} às 8h`;
+    return `Fechado agora · abre ${quando} às ${ABRE}h`;
   }
 
   function atualizar() {
