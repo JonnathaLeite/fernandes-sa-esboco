@@ -912,29 +912,112 @@ img {
 .etapas {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
+  gap: 1rem;
   margin: 2.25rem 0 0;
   padding: 0;
   list-style: none;
   counter-reset: etapa;
 }
 
-.etapas li {
-  padding-top: 1.25rem;
-  border-top: 2px solid var(--dourado);
+/* Cada etapa é um card curto; no computador a frase aparece ao passar o mouse. */
+.etapa {
+  position: relative;
+  padding: 2rem 1.75rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: #fff;
   counter-increment: etapa;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
-.etapas li::before {
+.etapa::after {
   content: counter(etapa, decimal-leading-zero);
-  display: block;
-  margin-bottom: 0.5rem;
-  color: var(--dourado-texto);
-  font: 2.2rem/1 var(--fonte-titulo);
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  color: var(--dourado);
+  font: 1.6rem/1 var(--fonte-titulo);
 }
 
-.etapas p {
+.etapa-icone {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1.25rem;
+  border-radius: 50%;
+  background: #f3e2e3;
+  color: var(--vinho);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.etapa-icone svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.etapa h3 {
+  font-size: clamp(1.45rem, 2.2vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.etapa p {
   margin: 0.6rem 0 0;
+  color: var(--texto-suave);
+  font-size: 1.02rem;
+}
+
+.etapa:focus-visible {
+  outline: 3px solid #bd6469;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (min-width: 761px) {
+  .etapa p {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.35s ease,
+      transform 0.35s ease;
+  }
+
+  .etapa:hover,
+  .etapa:focus-visible {
+    border-color: transparent;
+    box-shadow: var(--sombra);
+    transform: translateY(-6px);
+  }
+
+  .etapa:hover .etapa-icone,
+  .etapa:focus-visible .etapa-icone {
+    background: var(--vinho);
+    color: #fff;
+  }
+
+  .etapa:hover p,
+  .etapa:focus-visible p {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Dica discreta de que o card tem mais informação */
+  .etapas::after {
+    content: 'Passe o mouse sobre cada etapa';
+    grid-column: 1 / -1;
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+    text-align: center;
+  }
 }
 
 .destaque-duvidas {
@@ -1025,7 +1108,10 @@ img {
 @media (max-width: 760px) {
   .etapas {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+  }
+
+  .etapa {
+    padding: 1.5rem;
   }
 }
 
