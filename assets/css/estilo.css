@@ -855,38 +855,44 @@ img {
 
 /* Conteúdo comum aos cards da Home e à página de serviços */
 .servico-resumo {
-  max-width: 70ch;
-  margin: 0 0 1.5rem;
-  font-size: 1.05rem;
+  max-width: 60ch;
+  margin: 0 0 1.25rem;
+  font-size: 1.15rem;
 }
 
-.servico-colunas {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem 3rem;
-}
-
-.servico-colunas h4 {
+.servico-rotulo {
   margin: 0 0 0.5rem;
-  font-size: 0.95rem;
+  color: var(--vinho);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.servico-colunas ul {
+.servico-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.servico-etiquetas li {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: #f3e2e3;
+  color: #5b2129;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.servico-ajuda {
   margin: 0;
-  padding-left: 1.2rem;
 }
 
-.servico-colunas li {
-  margin: 0.3rem 0;
-}
-
-.servico-colunas li::marker {
+.servico-ajuda strong {
   color: var(--vinho);
-}
-
-.servico-colunas p {
-  margin: 0;
 }
 
 .servico-video {
@@ -1186,12 +1192,6 @@ img {
 
 .servico .servico-resumo {
   margin-top: 0.9rem;
-}
-
-@media (max-width: 760px) {
-  .servico-colunas {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* 9. Profissionais --------------------------------------------------------- */

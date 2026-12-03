@@ -166,25 +166,19 @@ def link_whatsapp(mensagem):
 
 
 def detalhes_servico(servico):
-    """Resumo, público e forma de atuação: comum à Home e à página de serviços."""
-    itens = "".join(f"<li>{escape(item)}</li>" for item in servico["para_quem"])
+    """Frase curta, público em etiquetas e forma de ajuda: comum à Home e à página de serviços."""
+    etiquetas = "".join(f"<li>{escape(item)}</li>" for item in servico["para_quem"])
+    mensagem = f"Olá! Vim pelo site e gostaria de falar sobre {servico['nome']}."
     return f"""<p class="servico-resumo">{escape(servico['resumo'])}</p>
-<div class="servico-colunas">
-  <div>
-    <h4>Para quem é</h4>
-    <ul>{itens}</ul>
-  </div>
-  <div>
-    <h4>Como atuamos</h4>
-    <p>{escape(servico['como_atuamos'])}</p>
-  </div>
-</div>
+<p class="servico-rotulo">Para quem é</p>
+<ul class="servico-etiquetas">{etiquetas}</ul>
+<p class="servico-ajuda"><strong>Como ajudamos:</strong> {escape(servico['como_ajudamos'])}</p>
 <div class="servico-video" hidden></div>
 <p class="servico-acoes">
   <a class="button" href="duvidas.html#{servico['video']}" data-video-inline="assets/videos/{servico['video']}.mp4" data-poster="assets/videos/{servico['video']}.webp">
     <span aria-hidden="true">▶</span> Assistir vídeo explicativo
   </a>
-  <a class="button button-outline" href="{escape(link_whatsapp(f'Olá! Vim pelo site e gostaria de falar sobre {servico["nome"]}.'))}" target="_blank" rel="noopener">
+  <a class="button button-outline" href="{escape(link_whatsapp(mensagem))}" target="_blank" rel="noopener">
     Falar sobre o meu caso
   </a>
 </p>"""
