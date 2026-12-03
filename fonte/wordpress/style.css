@@ -1,0 +1,13 @@
+/*
+Theme Name: Fernandes & Sá Advocacia
+Theme URI: {{ url_site }}
+Author: JL Tecnologia
+Description: Tema do site da Fernandes & Sá Advocacia (Direito Previdenciário, Ji-Paraná/RO). Ao ativar, cria as páginas do site, define a Home e o Blog.
+Version: {{ versao_tema }}
+Requires at least: 6.3
+Requires PHP: 7.4
+License: Todos os direitos reservados
+Text Domain: fernandes-sa
+*/
+
+/* Os estilos do site ficam em assets/css/estilo.css, carregado pelo functions.php. */
