@@ -242,6 +242,12 @@ img {
   background: #2e8b47;
 }
 
+/* O logo do WhatsApp é preenchido, diferente dos demais ícones, que são de contorno. */
+.icone-whatsapp {
+  fill: currentColor;
+  stroke: none;
+}
+
 /* Botões */
 .button {
   display: inline-flex;
