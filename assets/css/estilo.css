@@ -441,9 +441,24 @@ img {
   transition: transform 0.25s;
 }
 
-.menu > a:hover::after,
-.menu > a[aria-current='page']::after {
+.menu > a[aria-current='page']::after,
+.menu > a:focus-visible::after {
   transform: scaleX(1);
+}
+
+/* O sublinhado acompanha o item sob o mouse; o da página atual some enquanto isso */
+@media (hover: hover) {
+  .menu > a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .menu:has(> a:hover) > a[aria-current='page']:not(:hover)::after {
+    transform: scaleX(0);
+  }
+}
+
+.menu:has(> a:focus-visible) > a[aria-current='page']:not(:focus-visible)::after {
+  transform: scaleX(0);
 }
 
 .menu-redes {

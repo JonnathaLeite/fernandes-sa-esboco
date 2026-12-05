@@ -130,3 +130,21 @@ def test_horario_de_atendimento_e_mapa(abrir, momento, esperado, noite):
     assert esperado in indicador.inner_text()
     mapa = pagina.locator("[data-mapa]").first
     assert ("mapa-noite" in (mapa.get_attribute("class") or "")) is noite
+
+
+def test_sublinhado_do_menu_acompanha_o_mouse(abrir):
+    pagina = abrir("index.html")
+
+    def sublinhados():
+        return pagina.evaluate(
+            "[...document.querySelectorAll('.menu > a')]"
+            ".filter(a => getComputedStyle(a, '::after').transform !== 'matrix(0, 0, 0, 1, 0, 0)')"
+            ".map(a => a.textContent.trim())"
+        )
+
+    pagina.mouse.move(5, 700)
+    pagina.wait_for_timeout(400)
+    assert sublinhados() == ["Home"]
+    pagina.locator(".menu > a", has_text="Profissionais").hover()
+    pagina.wait_for_timeout(400)
+    assert sublinhados() == ["Profissionais"]
