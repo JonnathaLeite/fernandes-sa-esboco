@@ -12,7 +12,16 @@ from hashlib import sha1
 from html import escape
 from pathlib import Path
 
-from ferramentas.config import ASSETS, DESENVOLVEDOR_URL, ESCRITORIO, HOSPEDAGEM, RAIZ, SCRIPTS, URL_SITE
+from ferramentas.config import (
+    ASSETS,
+    DESENVOLVEDOR_NOME,
+    DESENVOLVEDOR_URL,
+    ESCRITORIO,
+    HOSPEDAGEM,
+    RAIZ,
+    SCRIPTS,
+    URL_SITE,
+)
 from ferramentas.site import componentes
 from ferramentas.site.destinos import DestinoEstatico, links_das_paginas, menu
 from ferramentas.site.documentos import documentos, icones, parte, preencher
@@ -57,7 +66,7 @@ def valores_comuns(destino, raiz: str, ativo: str = "") -> dict:
         "rota_waze": escape(ESCRITORIO.rota_waze),
         "mapa_incorporado": escape(ESCRITORIO.mapa_incorporado),
         "hospedagem": HOSPEDAGEM,
-        "credito": componentes.credito_desenvolvedor(DESENVOLVEDOR_URL),
+        "credito": componentes.credito_desenvolvedor(DESENVOLVEDOR_NOME, DESENVOLVEDOR_URL),
         **componentes.valores_das_sociedades(),
         **links_das_paginas(destino, raiz),
         **icones(),

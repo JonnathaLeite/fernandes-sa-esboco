@@ -163,4 +163,4 @@ O layout das páginas institucionais fica nos arquivos do tema. Para mudar texto
 
 ---
 
-Desenvolvido por JL Tecnologia.
+Desenvolvido por [JL Inovações Tecnológicas](https://jlinovatec.com.br/).

@@ -59,11 +59,11 @@ def valores_das_sociedades() -> dict[str, str]:
     return valores
 
 
-def credito_desenvolvedor(url: str) -> str:
+def credito_desenvolvedor(nome: str, url: str) -> str:
     """Crédito do rodapé: link para o site de quem desenvolveu, ou só o nome se não houver endereço."""
     if not url:
-        return '<strong class="credito">JL Tecnologia</strong>'
-    return f'<a class="credito" href="{escape(url)}" target="_blank" rel="noopener">JL Tecnologia</a>'
+        return f'<strong class="credito">{escape(nome)}</strong>'
+    return f'<a class="credito" href="{escape(url)}" target="_blank" rel="noopener">{escape(nome)}</a>'
 
 
 def capa_do_artigo(slug: str, raiz: str) -> str:
