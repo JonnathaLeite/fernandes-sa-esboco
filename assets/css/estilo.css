@@ -446,6 +446,12 @@ img {
   transform: scaleX(1);
 }
 
+/* Espera um instante antes de voltar para a página atual: ao passar de um item
+   para outro, o mouse cruza o espaço entre eles e o sublinhado não pisca na Home. */
+.menu > a[aria-current='page']::after {
+  transition-delay: 0.25s;
+}
+
 /* O sublinhado acompanha o item sob o mouse; o da página atual some enquanto isso */
 @media (hover: hover) {
   .menu > a:hover::after {
@@ -454,11 +460,13 @@ img {
 
   .menu:has(> a:hover) > a[aria-current='page']:not(:hover)::after {
     transform: scaleX(0);
+    transition-delay: 0s;
   }
 }
 
 .menu:has(> a:focus-visible) > a[aria-current='page']:not(:focus-visible)::after {
   transform: scaleX(0);
+  transition-delay: 0s;
 }
 
 .menu-redes {

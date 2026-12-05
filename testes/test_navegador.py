@@ -148,3 +148,19 @@ def test_sublinhado_do_menu_acompanha_o_mouse(abrir):
     pagina.locator(".menu > a", has_text="Profissionais").hover()
     pagina.wait_for_timeout(400)
     assert sublinhados() == ["Profissionais"]
+
+
+def test_sublinhado_nao_volta_para_a_pagina_atual_entre_itens(abrir):
+    pagina = abrir("index.html")
+    links = pagina.locator(".menu > a")
+    primeira, ultima = links.nth(1).bounding_box(), links.nth(links.count() - 1).bounding_box()
+    y = primeira["y"] + primeira["height"] / 2
+    inicio, fim = primeira["x"] + 5, ultima["x"] + ultima["width"] - 5
+    pagina.mouse.move(inicio, y)
+    pagina.wait_for_timeout(400)
+    escala_atual = "parseFloat(getComputedStyle(document.querySelector('.menu > a[aria-current]'), '::after')"
+    escala_atual += ".transform.split('(')[1])"
+    for passo in range(41):
+        pagina.mouse.move(inicio + (fim - inicio) * passo / 40, y)
+        pagina.wait_for_timeout(20)
+        assert pagina.evaluate(escala_atual) == 0, "o sublinhado voltou para a Home no meio do caminho"
