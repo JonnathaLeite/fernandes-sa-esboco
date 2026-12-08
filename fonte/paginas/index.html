@@ -6,11 +6,7 @@ menu: inicio
 -->
 <section class="capa-inicio" aria-labelledby="inicio-titulo">
   <div class="capa-inicio-midia" data-capa aria-hidden="true">
-    <div
-      class="capa-slide is-ativo"
-      style="background-image: url('{{ assets }}img/arquitetura.webp')"></div>
-    <div class="capa-slide" style="background-image: url('{{ assets }}img/documentos.webp')"></div>
-    <div class="capa-slide" style="background-image: url('{{ assets }}img/servicos.webp')"></div>
+    {{ capa_slides }}
     <!--
       Vídeo institucional: coloque o arquivo em assets/videos/ e adicione aqui, por exemplo
       <video class="capa-slide" src="{{ assets }}videos/institucional.mp4" muted playsinline preload="metadata"></video>
@@ -18,12 +14,9 @@ menu: inicio
     -->
   </div>
   <div class="wrap capa-inicio-conteudo">
-    <p class="eyebrow">Direito Previdenciário · <span class="sem-quebra">Ji-Paraná, RO</span></p>
-    <h1 id="inicio-titulo">Seus direitos previdenciários, analisados com cuidado</h1>
-    <p class="capa-inicio-chamada">
-      Aposentadorias, BPC/LOAS, benefícios por incapacidade, pensões e recursos ao INSS, com
-      atendimento próximo do primeiro contato até a decisão final.
-    </p>
+    <p class="eyebrow">{{ t_inicio_sobretitulo }}</p>
+    <h1 id="inicio-titulo">{{ t_inicio_titulo }}</h1>
+    <p class="capa-inicio-chamada">{{ t_inicio_chamada }}</p>
     <div class="capa-inicio-acoes">
       <a class="button button-claro" href="{{ url_servicos }}">Conheça nossos serviços</a>
       <a
@@ -50,10 +43,7 @@ menu: inicio
         podemos ajudar
       </h2>
     </div>
-    <p>
-      Atuamos para segurados urbanos e rurais, do pedido no INSS ao recurso administrativo ou à ação
-      na Justiça, quando necessária.
-    </p>
+    <p>{{ t_inicio_servicos }}</p>
   </div>
   {{ servicos_em_cards }}
 </section>
@@ -76,8 +66,8 @@ menu: inicio
             <path d="M19.4 4.6a1.6 1.6 0 0 1 2.3 2.3L14.5 14l-2.5.8.8-2.5 6.6-7.7Z" />
           </svg>
         </span>
-        <h3>Você conta sua história</h3>
-        <p>Ouvimos você e olhamos seus documentos com calma.</p>
+        <h3>{{ t_etapa1_titulo }}</h3>
+        <p>{{ t_etapa1_texto }}</p>
       </li>
       <li class="etapa" tabindex="0">
         <span class="etapa-icone" aria-hidden="true">
@@ -86,8 +76,8 @@ menu: inicio
             <path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" />
           </svg>
         </span>
-        <h3>Mostramos o caminho</h3>
-        <p>Explicamos, sem juridiquês, o que pode ser feito no seu caso.</p>
+        <h3>{{ t_etapa2_titulo }}</h3>
+        <p>{{ t_etapa2_texto }}</p>
       </li>
       <li class="etapa" tabindex="0">
         <span class="etapa-icone" aria-hidden="true">
@@ -96,8 +86,8 @@ menu: inicio
             <path d="m9 12 2 2 4-4" />
           </svg>
         </span>
-        <h3>Cuidamos de tudo</h3>
-        <p>Acompanhamos os prazos e o INSS, e avisamos você a cada passo.</p>
+        <h3>{{ t_etapa3_titulo }}</h3>
+        <p>{{ t_etapa3_texto }}</p>
       </li>
     </ol>
   </div>
@@ -107,38 +97,12 @@ menu: inicio
   <div class="wrap section destaque-duvidas-grade">
     <div>
       <p class="eyebrow">Dúvidas em vídeo</p>
-      <h2 id="destaque-duvidas-titulo">Respostas em menos de um minuto</h2>
-      <p>
-        As perguntas que mais chegam ao escritório, explicadas em vídeos curtos e com resumo
-        escrito.
-      </p>
+      <h2 id="destaque-duvidas-titulo">{{ t_duvidas_titulo }}</h2>
+      <p>{{ t_duvidas_texto }}</p>
       <a class="button button-claro" href="{{ url_duvidas }}">Ver todas as dúvidas</a>
     </div>
     <ul class="destaque-duvidas-lista">
-      <li>
-        <a href="{{ url_duvidas }}#tempo-de-contribuicao">
-          <span aria-hidden="true">▶</span>
-          Quanto tempo preciso contribuir para me aposentar?
-        </a>
-      </li>
-      <li>
-        <a href="{{ url_duvidas }}#bpc">
-          <span aria-hidden="true">▶</span>
-          O BPC é uma aposentadoria?
-        </a>
-      </li>
-      <li>
-        <a href="{{ url_duvidas }}#pedido-negado">
-          <span aria-hidden="true">▶</span>
-          O que fazer se o INSS negar meu pedido?
-        </a>
-      </li>
-      <li>
-        <a href="{{ url_duvidas }}#acumular-beneficios">
-          <span aria-hidden="true">▶</span>
-          Posso receber mais de um benefício ao mesmo tempo?
-        </a>
-      </li>
+      {{ duvidas_destaque }}
     </ul>
   </div>
 </section>
@@ -146,12 +110,10 @@ menu: inicio
 <section class="wrap insta-strip" aria-label="Instagram do escritório">
   <div>
     <p class="eyebrow">Instagram</p>
-    <p class="insta-text">
-      Acompanhe dicas sobre benefícios, prazos e novidades do INSS no nosso perfil.
-    </p>
+    <p class="insta-text">{{ t_instagram_texto }}</p>
   </div>
   <a class="button" href="{{ instagram_url }}" target="_blank" rel="noopener">
-    {{ icone_instagram }} Seguir @fernandesesa.adv
+    {{ icone_instagram }} Seguir @{{ instagram_usuario }}
   </a>
 </section>
 
@@ -176,16 +138,21 @@ menu: inicio
       <div>
         <dt>Endereço</dt>
         <dd>
-          Rua Raimundo Alves de Abreu da Silva, 255
+          {{ endereco_linha1 }}
           <br />
-          Centro, Ji-Paraná – RO, 76900-020
+          {{ endereco_linha2 }}
         </dd>
       </div>
       <div>
         <dt>Atendimento</dt>
         <dd>
-          Segunda a sexta, das 8h às 18h
-          <span class="open-status" data-open-status hidden></span>
+          {{ horario_texto }}
+          <span
+            class="open-status"
+            data-open-status
+            data-abre="{{ hora_abre }}"
+            data-fecha="{{ hora_fecha }}"
+            hidden></span>
         </dd>
       </div>
       <div>

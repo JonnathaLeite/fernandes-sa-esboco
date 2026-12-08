@@ -62,12 +62,20 @@ def valores_comuns(destino, raiz: str, ativo: str = "") -> dict:
         "email": escape(ESCRITORIO.email),
         "instagram_url": escape(ESCRITORIO.instagram_url),
         "instagram_usuario": ESCRITORIO.instagram_usuario,
+        "endereco_linha1": escape(ESCRITORIO.endereco_linha1),
+        "endereco_linha2": escape(ESCRITORIO.endereco_linha2),
+        "endereco_completo": escape(ESCRITORIO.endereco_completo),
+        "horario_texto": escape(ESCRITORIO.horario_texto),
+        "horario_fim_de_semana": escape(ESCRITORIO.horario_fim_de_semana),
+        "hora_abre": int(ESCRITORIO.abre.split(":")[0]),
+        "hora_fecha": int(ESCRITORIO.fecha.split(":")[0]),
         "rota_google_maps": escape(ESCRITORIO.rota_google_maps),
         "rota_waze": escape(ESCRITORIO.rota_waze),
         "mapa_incorporado": escape(ESCRITORIO.mapa_incorporado),
         "hospedagem": HOSPEDAGEM,
         "credito": componentes.credito_desenvolvedor(DESENVOLVEDOR_NOME, DESENVOLVEDOR_URL),
         **componentes.valores_das_sociedades(),
+        **componentes.valores_dos_textos(),
         **links_das_paginas(destino, raiz),
         **icones(),
     }
@@ -76,6 +84,9 @@ def valores_comuns(destino, raiz: str, ativo: str = "") -> dict:
     valores["servicos_em_cards"] = componentes.servicos_em_cards(destino, raiz)
     valores["servicos_completos"] = componentes.servicos_completos(destino, raiz)
     valores["duvidas"] = componentes.secao_duvidas(destino, raiz, valores)
+    valores["duvidas_destaque"] = componentes.duvidas_destaque(destino, raiz)
+    valores["capa_slides"] = componentes.capa_slides(destino, raiz)
+    valores["profissionais"] = componentes.profissionais(destino, raiz)
     return valores
 
 

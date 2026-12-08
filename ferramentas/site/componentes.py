@@ -9,8 +9,10 @@ from datetime import date
 from html import escape
 
 from ferramentas.config import ESCRITORIO, SOCIEDADES, URL_SITE
-from ferramentas.conteudo.perguntas import PERGUNTAS, TEMAS
+from ferramentas.conteudo.perguntas import DESTAQUES, PERGUNTAS, TEMAS
+from ferramentas.conteudo.profissionais import PROFISSIONAIS
 from ferramentas.conteudo.servicos import SERVICOS
+from ferramentas.conteudo.textos import FOTOS_DO_BANNER, TEXTOS
 from ferramentas.site.documentos import parte, preencher
 
 MESES = [
@@ -34,6 +36,63 @@ def resolver_link(destino, raiz: str, alvo: str) -> str:
     if tipo == "artigo":
         return destino.url_artigo(caminho, raiz) + sufixo
     return alvo
+
+
+# Textos e blocos editáveis no WordPress -------------------------------------
+
+
+def valores_dos_textos() -> dict[str, str]:
+    """Marcadores `t_<chave>`; textos com várias linhas viram itens de lista."""
+    valores = {}
+    for chave, (_, _, texto) in TEXTOS.items():
+        if "\n" in texto:
+            valores[f"t_{chave}"] = "".join(f"<li>{escape(linha)}</li>" for linha in texto.splitlines())
+        else:
+            valores[f"t_{chave}"] = escape(texto)
+    return valores
+
+
+def capa_slides(destino, raiz: str) -> str:
+    return "\n".join(
+        f'<div class="capa-slide{" is-ativo" if i == 0 else ""}" '
+        f"style=\"background-image: url('{destino.assets(raiz)}img/{foto}')\"></div>"
+        for i, foto in enumerate(FOTOS_DO_BANNER)
+    )
+
+
+def duvidas_destaque(destino, raiz: str) -> str:
+    perguntas = {p["slug"]: p for p in PERGUNTAS}
+    return "".join(
+        f"""<li>
+  <a href="{destino.url("duvidas", raiz)}#{slug}">
+    <span aria-hidden="true">▶</span>
+    {escape(perguntas[slug]["pergunta"])}
+  </a>
+</li>"""
+        for slug in DESTAQUES
+    )
+
+
+def profissionais(destino, raiz: str) -> str:
+    sociedades = {soc.chave: soc for soc in SOCIEDADES}
+    blocos = []
+    for pessoa in PROFISSIONAIS:
+        sociedade = sociedades[pessoa["sociedade"]]
+        apresentacao = pessoa["apresentacao"] or (
+            "Apresentação profissional a preencher: formação, especializações e trajetória."
+        )
+        classe = "" if pessoa["apresentacao"] else ' class="pendente"'
+        blocos.append(f"""<article class="perfil" id="{pessoa["slug"]}">
+  <img class="perfil-foto" src="{destino.assets(raiz)}img/{pessoa["foto"]}" alt="{escape(pessoa["nome"])}" width="480" height="600" />
+  <div class="perfil-texto">
+    <p class="eyebrow">Advogado · {escape(pessoa["oab"])}</p>
+    <h2>{escape(pessoa["nome"])}</h2>
+    <p class="perfil-area">{escape(pessoa["area"])}</p>
+    <p class="perfil-sociedade">{escape(sociedade.nome)} · CNPJ {sociedade.cnpj}</p>
+    <p{classe}>{escape(apresentacao)}</p>
+  </div>
+</article>""")
+    return "\n".join(blocos)
 
 
 # Artigos (somente no site estático; no WordPress os posts vêm do banco) -------

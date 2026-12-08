@@ -3,15 +3,17 @@
 (() => {
   if (typeof Intl === 'undefined') return;
 
-  const ABRE = 8;
-  const FECHA = 18;
+  const indicadores = document.querySelectorAll('[data-open-status]');
+  const mapas = document.querySelectorAll('[data-mapa]');
+
+  // O horário vem dos atributos do indicador (editável no painel do WordPress).
+  const config = indicadores[0]?.dataset ?? {};
+  const ABRE = Number(config.abre ?? 8);
+  const FECHA = Number(config.fecha ?? 18);
   const AMANHECER = 6;
   const ANOITECER = 18;
   const DIAS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const NOMES = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
-
-  const indicadores = document.querySelectorAll('[data-open-status]');
-  const mapas = document.querySelectorAll('[data-mapa]');
 
   function agora() {
     const partes = new Intl.DateTimeFormat('en-US', {

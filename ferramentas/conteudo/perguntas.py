@@ -250,6 +250,9 @@ PERGUNTAS = [
     },
 ]
 
+# Perguntas listadas no destaque da página inicial.
+DESTAQUES = ["tempo-de-contribuicao", "bpc", "pedido-negado", "acumular-beneficios"]
+
 DURACAO_PADRAO = "0:36"
 for _pergunta in PERGUNTAS:
     _pergunta.setdefault("duracao", DURACAO_PADRAO)
