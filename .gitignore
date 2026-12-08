@@ -41,14 +41,3 @@ videos-revisao/
 *.log
 *.tmp
 tmp/
-
-# Arquivos de configuração de assistentes de código
-.cursorrules
-.cursor/
-.windsurfrules
-.claude/
-CLAUDE.md
-AGENTS.md
-GEMINI.md
-.github/copilot-instructions.md
-.aider*
