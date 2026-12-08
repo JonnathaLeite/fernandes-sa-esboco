@@ -52,10 +52,20 @@ class Escritorio:
     cep: str = "76900-020"
     abre: str = "08:00"
     fecha: str = "18:00"
+    horario_texto: str = "Segunda a sexta, das 8h às 18h"
+    horario_fim_de_semana: str = "Sábado e domingo: fechado"
 
     @property
     def instagram_url(self) -> str:
         return f"https://www.instagram.com/{self.instagram_usuario}/"
+
+    @property
+    def endereco_linha1(self) -> str:
+        return self.rua
+
+    @property
+    def endereco_linha2(self) -> str:
+        return f"{self.bairro}, {self.cidade} – {self.uf}, CEP {self.cep}"
 
     @property
     def endereco_completo(self) -> str:

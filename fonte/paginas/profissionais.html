@@ -7,46 +7,10 @@ sobretitulo: Equipe
 chamada: Advogados dedicados ao Direito Previdenciário e à Seguridade Social em Ji-Paraná e região.
 -->
 <div class="wrap section profissionais">
-  <article class="perfil" id="lucas-fernandes">
-    <img
-      class="perfil-foto"
-      src="{{ assets }}img/equipe/lucas.webp"
-      alt="Dr. Lucas Renan Antunes Fernandes"
-      width="480"
-      height="600" />
-    <div class="perfil-texto">
-      <p class="eyebrow">Advogado · OAB/RO 11772</p>
-      <h2>Dr. Lucas Renan Antunes Fernandes</h2>
-      <p class="perfil-area">Direito Previdenciário e Seguridade Social</p>
-      {{ sociedade_lucas }}
-      <p class="pendente">
-        Apresentação profissional a preencher: formação, especializações e trajetória.
-      </p>
-    </div>
-  </article>
-
-  <article class="perfil" id="matheus-sa">
-    <img
-      class="perfil-foto"
-      src="{{ assets }}img/equipe/matheus.webp"
-      alt="Dr. Matheus Sá Santos"
-      width="480"
-      height="600" />
-    <div class="perfil-texto">
-      <p class="eyebrow">Advogado · OAB/RO 15992</p>
-      <h2>Dr. Matheus Sá Santos</h2>
-      <p class="perfil-area">Direito Previdenciário e Seguridade Social</p>
-      {{ sociedade_matheus }}
-      <p class="pendente">
-        Apresentação profissional a preencher: formação, especializações e trajetória.
-      </p>
-    </div>
-  </article>
+  {{ profissionais }}
 
   <aside class="practice-cta">
-    <p>
-      Quer conversar com um dos nossos advogados? Agende um atendimento presencial ou pelo WhatsApp.
-    </p>
+    <p>{{ t_profissionais_chamada }}</p>
     <a class="button" href="{{ whatsapp_url }}" target="_blank" rel="noopener">
       Agendar atendimento
     </a>

@@ -25,32 +25,34 @@ chamada: Atendimento de segunda a sexta, das 8h às 18h, no centro de Ji-Paraná
       <li>
         <a href="{{ instagram_url }}" target="_blank" rel="noopener">
           <span class="contact-label">Instagram</span>
-          <span class="contact-value">@fernandesesa.adv</span>
+          <span class="contact-value">@{{ instagram_usuario }}</span>
         </a>
       </li>
     </ul>
 
     <h3>Endereço</h3>
     <address>
-      Rua Raimundo Alves de Abreu da Silva, nº 255
+      {{ endereco_linha1 }}
       <br />
-      Centro, Ji-Paraná – RO, CEP 76900-020
+      {{ endereco_linha2 }}
     </address>
 
     <h3>Horário de atendimento</h3>
     <p>
-      Segunda a sexta, das 8h às 18h
+      {{ horario_texto }}
       <br />
-      Sábado e domingo: fechado
+      {{ horario_fim_de_semana }}
     </p>
-    <p class="open-status" data-open-status hidden></p>
+    <p
+      class="open-status"
+      data-open-status
+      data-abre="{{ hora_abre }}"
+      data-fecha="{{ hora_fecha }}"
+      hidden></p>
 
     <h3>Para o primeiro atendimento, traga</h3>
     <ul class="lista-documentos">
-      <li>Documento oficial com foto e CPF</li>
-      <li>Comprovante de endereço</li>
-      <li>Carteiras de trabalho e carnês de contribuição, se houver</li>
-      <li>Cartas e decisões recebidas do INSS</li>
+      {{ t_contato_documentos }}
     </ul>
   </div>
 
