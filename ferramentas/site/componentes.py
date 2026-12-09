@@ -6,7 +6,9 @@ caminhos de arquivos do jeito que aquele destino exige.
 
 import json
 from datetime import date
+from hashlib import sha1
 from html import escape
+from pathlib import Path
 
 from ferramentas.config import ESCRITORIO, SOCIEDADES, URL_SITE
 from ferramentas.conteudo.perguntas import DESTAQUES, PERGUNTAS, TEMAS, VIDEOS_PRONTOS
@@ -14,6 +16,18 @@ from ferramentas.conteudo.profissionais import PROFISSIONAIS
 from ferramentas.conteudo.servicos import SERVICOS
 from ferramentas.conteudo.textos import FOTOS_DO_BANNER, TEXTOS
 from ferramentas.site.documentos import parte, preencher
+
+PASTA_IMG = Path(__file__).resolve().parents[2] / "assets" / "img"
+
+
+def _img(nome: str) -> str:
+    """Nome da imagem com impressão digital (?v=), para o navegador trocar a foto
+    assim que ela mudar, em vez de mostrar a versão antiga guardada em cache."""
+    arquivo = PASTA_IMG / nome
+    if not arquivo.exists():
+        return nome
+    return f"{nome}?v={sha1(arquivo.read_bytes()).hexdigest()[:8]}"
+
 
 MESES = [
     "janeiro", "fevereiro", "março", "abril", "maio", "junho",
@@ -60,8 +74,8 @@ def capa_slides(destino, raiz: str) -> str:
     img = destino.assets(raiz) + "img/banner-"
     return "\n".join(
         f'<picture class="capa-slide{" is-ativo" if i == 0 else ""}">'
-        f'<source media="{TELA_ESTREITA}" srcset="{img}{foto}-celular.webp" />'
-        f'<img src="{img}{foto}.webp" alt="" decoding="async" /></picture>'
+        f'<source media="{TELA_ESTREITA}" srcset="{img}{_img(f"banner-{foto}-celular.webp")[7:]}" />'
+        f'<img src="{img}{_img(f"banner-{foto}.webp")[7:]}" alt="" decoding="async" /></picture>'
         for i, foto in enumerate(FOTOS_DO_BANNER)
     )
 
@@ -95,7 +109,7 @@ def profissionais(destino, raiz: str) -> str:
             itens = "".join(f"<li>{escape(item)}</li>" for item in pessoa["formacao"])
             detalhes += f'<ul class="perfil-formacao">{itens}</ul>'
         blocos.append(f"""<article class="perfil" id="{pessoa["slug"]}">
-  <img class="perfil-foto" src="{destino.assets(raiz)}img/{pessoa["foto"]}" alt="{escape(pessoa["nome"])}" width="720" height="900" loading="lazy" />
+  <img class="perfil-foto" src="{destino.assets(raiz)}img/{_img(pessoa["foto"])}" alt="{escape(pessoa["nome"])}" width="720" height="900" loading="lazy" />
   <div class="perfil-texto">
     <p class="eyebrow">{escape(pessoa["cargo"])}</p>
     <h2>{escape(pessoa["nome"])}</h2>
