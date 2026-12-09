@@ -55,8 +55,8 @@ def valores_dos_textos() -> dict[str, str]:
 def capa_slides(destino, raiz: str) -> str:
     return "\n".join(
         f'<div class="capa-slide{" is-ativo" if i == 0 else ""}" '
-        f"style=\"background-image: url('{destino.assets(raiz)}img/{foto}')\"></div>"
-        for i, foto in enumerate(FOTOS_DO_BANNER)
+        f"style=\"background-image: url('{destino.assets(raiz)}img/{foto}'); --foco-celular: {foco}\"></div>"
+        for i, (foto, foco) in enumerate(FOTOS_DO_BANNER)
     )
 
 
@@ -77,24 +77,23 @@ def profissionais(destino, raiz: str) -> str:
     sociedades = {soc.chave: soc for soc in SOCIEDADES}
     blocos = []
     for pessoa in PROFISSIONAIS:
-        sociedade = sociedades[pessoa["sociedade"]]
-        if pessoa["apresentacao"] or pessoa["formacao"]:
-            texto = f"<p>{escape(pessoa['apresentacao'])}</p>" if pessoa["apresentacao"] else ""
-            if pessoa["formacao"]:
-                itens = "".join(f"<li>{escape(item)}</li>" for item in pessoa["formacao"])
-                texto += f'<ul class="perfil-formacao">{itens}</ul>'
-        else:
-            texto = (
-                '<p class="pendente">Apresentação profissional a preencher: formação, especializações e trajetória.</p>'
-            )
+        detalhes = ""
+        if pessoa["area"]:
+            detalhes += f'<p class="perfil-area">{escape(pessoa["area"])}</p>'
+        if pessoa["sociedade"]:
+            sociedade = sociedades[pessoa["sociedade"]]
+            detalhes += f'<p class="perfil-sociedade">{escape(sociedade.nome)} · CNPJ {sociedade.cnpj}</p>'
+        if pessoa["apresentacao"]:
+            detalhes += f"<p>{escape(pessoa['apresentacao'])}</p>"
+        if pessoa["formacao"]:
+            itens = "".join(f"<li>{escape(item)}</li>" for item in pessoa["formacao"])
+            detalhes += f'<ul class="perfil-formacao">{itens}</ul>'
         blocos.append(f"""<article class="perfil" id="{pessoa["slug"]}">
-  <img class="perfil-foto" src="{destino.assets(raiz)}img/{pessoa["foto"]}" alt="{escape(pessoa["nome"])}" width="480" height="600" />
+  <img class="perfil-foto" src="{destino.assets(raiz)}img/{pessoa["foto"]}" alt="{escape(pessoa["nome"])}" width="720" height="900" loading="lazy" />
   <div class="perfil-texto">
-    <p class="eyebrow">Advogado · {escape(pessoa["oab"])}</p>
+    <p class="eyebrow">{escape(pessoa["cargo"])}</p>
     <h2>{escape(pessoa["nome"])}</h2>
-    <p class="perfil-area">{escape(pessoa["area"])}</p>
-    <p class="perfil-sociedade">{escape(sociedade.nome)} · CNPJ {sociedade.cnpj}</p>
-    {texto}
+    {detalhes}
   </div>
 </article>""")
     return "\n".join(blocos)

@@ -165,3 +165,16 @@ def test_sublinhado_nao_volta_para_a_pagina_atual_entre_itens(abrir):
         pagina.mouse.move(inicio + (fim - inicio) * passo / 40, y)
         pagina.wait_for_timeout(20)
         assert pagina.evaluate(escala_atual) == 0, "o sublinhado voltou para a Home no meio do caminho"
+
+
+@pytest.mark.parametrize("largura", [1061, 1080, 1280])
+def test_menu_em_uma_linha(abrir, largura):
+    pagina = abrir("", {"width": largura, "height": 900})
+    assert pagina.evaluate("document.querySelector('.menu').getBoundingClientRect().height") < 60
+
+
+def test_equipe_completa(abrir):
+    pagina = abrir("profissionais/")
+    nomes = pagina.locator(".perfil h2").all_inner_texts()
+    assert nomes == ["Lucas Fernandes", "Matheus Sá", "Elizama Souza Nascimento", "Tainara Coimbra Iarema"]
+    assert pagina.locator(".perfil .pendente").count() == 0

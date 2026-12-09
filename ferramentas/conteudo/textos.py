@@ -13,7 +13,7 @@ SECOES = {
 }
 
 TEXTOS = {
-    "inicio_sobretitulo": ("inicio", "Banner: linha acima do título", "Direito Previdenciário · Ji-Paraná, RO"),
+    "inicio_sobretitulo": ("inicio", "Banner: linha acima do título", "Direito Previdenciário · Ji-Paraná,\u00a0RO"),
     "inicio_titulo": ("inicio", "Banner: título", "Seus direitos previdenciários, analisados com cuidado"),
     "inicio_chamada": (
         "inicio",
@@ -77,5 +77,14 @@ TEXTOS = {
     ),
 }
 
-# Fotos que se alternam no banner da página inicial (pasta assets/img/).
-FOTOS_DO_BANNER = ["arquitetura.webp", "documentos.webp", "servicos.webp"]
+# Fotos do banner da página inicial (pasta assets/img/), na ordem em que aparecem:
+# equipe → marca → ambiente → detalhes. O segundo valor é o ponto da foto que
+# fica centralizado no celular, onde só cabe uma faixa vertical da imagem.
+FOTOS_DO_BANNER = [
+    ("banner-equipe.webp", "77%"),
+    ("banner-marca.webp", "62%"),
+    ("banner-mesa.webp", "40%"),
+    ("banner-estojo.webp", "58%"),
+    ("banner-cartao.webp", "45%"),
+    ("banner-mesa-de-cima.webp", "60%"),
+]
