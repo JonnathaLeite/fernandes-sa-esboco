@@ -4,6 +4,19 @@
   const midia = document.querySelector('[data-capa]');
   if (!midia) return;
 
+  // No celular, o botão flutuante do WhatsApp cobriria a foto do banner, que já tem
+  // o seu próprio botão de WhatsApp. Ele aparece quando a pessoa rola a página.
+  const flutuante = document.querySelector('.contact-float');
+  const capa = midia.closest('.capa-inicio');
+  if (flutuante && capa && 'IntersectionObserver' in window) {
+    new IntersectionObserver(
+      ([entrada]) => {
+        flutuante.classList.toggle('is-recolhido', entrada.intersectionRatio > 0.35);
+      },
+      { threshold: [0, 0.35, 1] },
+    ).observe(capa);
+  }
+
   const slides = Array.from(midia.querySelectorAll('.capa-slide'));
   const controles = document.querySelector('[data-capa-controles]');
   if (slides.length < 2 || !controles) return;
