@@ -25,9 +25,15 @@
       as="font"
       type="font/woff2"
       crossorigin />
-    <link rel="stylesheet" href="assets/css/estilo.css?v=ee2eb78d" />
+    <link
+      rel="preload"
+      href="assets/fontes/gelasio.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin />
+    <link rel="stylesheet" href="assets/css/estilo.css?v=4f0368a1" />
     <script src="assets/js/menu.js?v=9018db42" defer></script>
-<script src="assets/js/capa.js?v=b0feb297" defer></script>
+<script src="assets/js/capa.js?v=09b692ec" defer></script>
 <script src="assets/js/servicos.js?v=2409ddf4" defer></script>
 <script src="assets/js/noticias.js?v=dc566bdf" defer></script>
 <script src="assets/js/duvidas.js?v=3a9daec6" defer></script>
@@ -116,12 +122,12 @@
 
     <main id="conteudo"> <section class="capa-inicio" aria-labelledby="inicio-titulo">
   <div class="capa-inicio-midia" data-capa aria-hidden="true">
-    <picture class="capa-slide is-ativo"><source media="(max-width: 680px), (orientation: portrait) and (max-width: 1100px)" srcset="assets/img/banner-equipe-celular.webp?v=da6806f2" /><img src="assets/img/banner-equipe.webp?v=aba1e9fd" alt="" decoding="async" /></picture>
-<picture class="capa-slide"><source media="(max-width: 680px), (orientation: portrait) and (max-width: 1100px)" srcset="assets/img/banner-marca-celular.webp?v=b6b48f88" /><img src="assets/img/banner-marca.webp?v=a9ddefb2" alt="" decoding="async" /></picture>
-<picture class="capa-slide"><source media="(max-width: 680px), (orientation: portrait) and (max-width: 1100px)" srcset="assets/img/banner-mesa-celular.webp?v=60b6e2b9" /><img src="assets/img/banner-mesa.webp?v=2650769b" alt="" decoding="async" /></picture>
-<picture class="capa-slide"><source media="(max-width: 680px), (orientation: portrait) and (max-width: 1100px)" srcset="assets/img/banner-estojo-celular.webp?v=e03acccf" /><img src="assets/img/banner-estojo.webp?v=185b9ce3" alt="" decoding="async" /></picture>
-<picture class="capa-slide"><source media="(max-width: 680px), (orientation: portrait) and (max-width: 1100px)" srcset="assets/img/banner-cartao-celular.webp?v=5b485490" /><img src="assets/img/banner-cartao.webp?v=801cbbe0" alt="" decoding="async" /></picture>
-<picture class="capa-slide"><source media="(max-width: 680px), (orientation: portrait) and (max-width: 1100px)" srcset="assets/img/banner-mesa-de-cima-celular.webp?v=d569bf47" /><img src="assets/img/banner-mesa-de-cima.webp?v=9272f98b" alt="" decoding="async" /></picture>
+    <picture class="capa-slide is-ativo"><source media="(max-width: 680px), (orientation: portrait) and (max-width: 1100px)" srcset="assets/img/banner-equipe-celular.webp?v=da6806f2" /><img src="assets/img/banner-equipe.webp?v=aba1e9fd" alt="" fetchpriority="high" /></picture>
+<picture class="capa-slide"><source media="(max-width: 680px), (orientation: portrait) and (max-width: 1100px)" data-srcset="assets/img/banner-marca-celular.webp?v=b6b48f88" /><img data-src="assets/img/banner-marca.webp?v=a9ddefb2" alt="" decoding="async" /></picture>
+<picture class="capa-slide"><source media="(max-width: 680px), (orientation: portrait) and (max-width: 1100px)" data-srcset="assets/img/banner-mesa-celular.webp?v=60b6e2b9" /><img data-src="assets/img/banner-mesa.webp?v=2650769b" alt="" decoding="async" /></picture>
+<picture class="capa-slide"><source media="(max-width: 680px), (orientation: portrait) and (max-width: 1100px)" data-srcset="assets/img/banner-estojo-celular.webp?v=e03acccf" /><img data-src="assets/img/banner-estojo.webp?v=185b9ce3" alt="" decoding="async" /></picture>
+<picture class="capa-slide"><source media="(max-width: 680px), (orientation: portrait) and (max-width: 1100px)" data-srcset="assets/img/banner-cartao-celular.webp?v=5b485490" /><img data-src="assets/img/banner-cartao.webp?v=801cbbe0" alt="" decoding="async" /></picture>
+<picture class="capa-slide"><source media="(max-width: 680px), (orientation: portrait) and (max-width: 1100px)" data-srcset="assets/img/banner-mesa-de-cima-celular.webp?v=d569bf47" /><img data-src="assets/img/banner-mesa-de-cima.webp?v=9272f98b" alt="" decoding="async" /></picture>
     <!--
       Vídeo institucional: coloque o arquivo em assets/videos/ e adicione aqui, por exemplo
       <video class="capa-slide" src="assets/videos/institucional.mp4" muted playsinline preload="metadata"></video>

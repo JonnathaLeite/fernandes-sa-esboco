@@ -24,6 +24,11 @@ DirectoryIndex index.html
 </IfModule>
 
 # CSS e JS levam ?v=<hash> no endereço, então podem ficar em cache por bastante tempo.
+# Compacta textos (HTML, CSS, JS, SVG) antes de enviar: páginas abrem mais rápido.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json image/svg+xml application/xml
+</IfModule>
+
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresDefault "access plus 1 hour"
