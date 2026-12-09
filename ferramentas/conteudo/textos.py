@@ -13,7 +13,11 @@ SECOES = {
 }
 
 TEXTOS = {
-    "inicio_sobretitulo": ("inicio", "Banner: linha acima do título", "Direito Previdenciário · Ji-Paraná,\u00a0RO"),
+    "inicio_sobretitulo": (
+        "inicio",
+        "Banner: linha acima do título",
+        "Direito Previdenciário · Ji-\u2060Paraná,\u00a0RO",
+    ),
     "inicio_titulo": ("inicio", "Banner: título", "Seus direitos previdenciários, analisados com cuidado"),
     "inicio_chamada": (
         "inicio",
@@ -77,14 +81,11 @@ TEXTOS = {
     ),
 }
 
-# Fotos do banner da página inicial (pasta assets/img/), na ordem em que aparecem:
-# equipe → marca → ambiente → detalhes. Cada nome tem duas versões:
-# banner-<nome>.webp (computador) e banner-<nome>-celular.webp (celular e tablet).
+# Fotos do banner da página inicial (pasta assets/img/). Hoje só a foto da equipe:
+# as fotos do escritório ficam no topo das outras páginas, para não se repetirem.
+# Cada nome tem duas versões: banner-<nome>.webp (computador) e
+# banner-<nome>-celular.webp (celular e tablet). Com duas ou mais, o banner passa
+# a trocar de foto sozinho.
 FOTOS_DO_BANNER = [
     "equipe",
-    "marca",
-    "mesa",
-    "estojo",
-    "cartao",
-    "mesa-de-cima",
 ]

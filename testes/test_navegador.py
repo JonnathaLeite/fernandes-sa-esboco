@@ -74,13 +74,27 @@ def test_menu_do_celular(abrir):
 
 def test_banner_alterna_e_pausa(abrir):
     pagina = abrir("")
+    slides = pagina.locator(".capa-slide")
+    controles = pagina.locator("[data-capa-controles]")
+    if slides.count() < 2:
+        # Com uma foto só, o banner fica parado e os botões de troca não aparecem.
+        assert controles.is_hidden()
+        return
     pontos = pagina.locator(".capa-pontos button")
-    assert pontos.count() >= 2
+    assert pontos.count() == slides.count()
     pontos.nth(1).click()
     assert pontos.nth(1).get_attribute("aria-current") == "true"
     pausa = pagina.locator("[data-capa-pausa]")
     pausa.click()
     assert pausa.get_attribute("aria-pressed") == "true"
+
+
+def test_paginas_tem_fotos_do_escritorio_diferentes(abrir):
+    fotos = []
+    for caminho in ["servicos/", "profissionais/", "duvidas/", "blog/", "contato/"]:
+        estilo = abrir(caminho).locator(".capa-pagina").get_attribute("style")
+        fotos.append(estilo)
+    assert len(set(fotos)) == len(fotos)
 
 
 def test_card_de_servico_abre_e_toca_video(abrir):
