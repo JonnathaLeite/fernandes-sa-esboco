@@ -29,13 +29,14 @@ def _carregar_env(arquivo: Path = RAIZ / ".env") -> None:
 
 _carregar_env()
 
-URL_SITE = os.environ.get("SITE_URL", "https://jonnathaleite.github.io/fernandes-sa-esboco/")
+# Variável vazia (comum no CI) conta como não definida.
+URL_SITE = os.environ.get("SITE_URL") or "https://jonnathaleite.github.io/fernandes-sa-esboco/"
 URL_SITE = URL_SITE.rstrip("/") + "/"
 # Citado na política de privacidade (seção "Com quem compartilhamos").
+HOSPEDAGEM = os.environ.get("HOSPEDAGEM") or "GitHub Pages (GitHub, Inc.)"
 # Crédito do rodapé. Com DESENVOLVEDOR_URL vazio, o nome aparece só como texto.
 DESENVOLVEDOR_NOME = os.environ.get("DESENVOLVEDOR_NOME", "JL Inovações Tecnológicas").strip()
 DESENVOLVEDOR_URL = os.environ.get("DESENVOLVEDOR_URL", "https://jlinovatec.com.br/").strip()
-HOSPEDAGEM = os.environ.get("HOSPEDAGEM", "GitHub Pages (GitHub, Inc.)")
 
 
 @dataclass(frozen=True)

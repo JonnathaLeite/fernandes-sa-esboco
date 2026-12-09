@@ -1,0 +1,54 @@
+name: Publicar
+
+# Depois que a verificação passa na main, gera o site final e atualiza a branch
+# "publicacao", que a Hostinger implanta automaticamente.
+
+on:
+  workflow_run:
+    workflows: [Verificar]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Gerar o site
+        env:
+          SITE_URL: https://fernandesesa.com.br/
+          HOSPEDAGEM: Hostinger (Hostinger International Ltd.)
+        run: |
+          python -m ferramentas.site.construir --saida "$RUNNER_TEMP/site"
+          cp fonte/hospedagem/.htaccess "$RUNNER_TEMP/site/"
+      - name: Atualizar a branch publicacao
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin publicacao
+          git worktree add "$RUNNER_TEMP/publicacao" origin/publicacao
+          cd "$RUNNER_TEMP/publicacao"
+          git checkout -B publicacao
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$RUNNER_TEMP/site/." .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nada mudou no site."
+            exit 0
+          fi
+          git commit -m "Site gerado a partir de ${GITHUB_SHA::7}"
+          git push origin publicacao
