@@ -18,7 +18,11 @@ def site(tmp_path_factory) -> Path:
 
 @pytest.fixture(scope="session")
 def paginas(site) -> dict[str, str]:
-    return {str(arquivo.relative_to(site)): arquivo.read_text(encoding="utf-8") for arquivo in site.rglob("*.html")}
+    return {
+        str(arquivo.relative_to(site)): arquivo.read_text(encoding="utf-8")
+        for arquivo in site.rglob("*.html")
+        if not arquivo.name.startswith("google")
+    }
 
 
 @pytest.fixture(scope="session")

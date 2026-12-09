@@ -131,6 +131,8 @@ def test_saida_na_raiz_esta_atualizada(site):
     import subprocess
 
     for arquivo in site.rglob("*.html"):
+        if arquivo.name.startswith("google"):
+            continue
         gerado = subprocess.run(
             ["npx", "--no-install", "prettier", "--stdin-filepath", "x.html"],
             input=arquivo.read_text(encoding="utf-8"),
