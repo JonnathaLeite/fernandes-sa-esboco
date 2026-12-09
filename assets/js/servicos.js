@@ -11,18 +11,31 @@
       const bloco = botao.closest('.servico-card, .servico');
       const area = bloco.querySelector('.servico-video');
 
+      // Sem vídeo gravado ainda, mostra a capa "Em breve" no mesmo lugar.
       if (!area.firstElementChild) {
-        const video = document.createElement('video');
-        video.controls = true;
-        video.playsInline = true;
-        video.poster = botao.dataset.poster;
-        video.src = botao.dataset.videoInline;
-        area.append(video);
+        if (botao.dataset.videoInline) {
+          const video = document.createElement('video');
+          video.controls = true;
+          video.playsInline = true;
+          video.poster = botao.dataset.poster;
+          video.src = botao.dataset.videoInline;
+          area.append(video);
+        } else {
+          const capa = document.createElement('img');
+          capa.src = botao.dataset.poster;
+          capa.alt = 'Vídeo em breve';
+          capa.width = 1280;
+          capa.height = 720;
+          area.append(capa);
+        }
       }
 
       area.hidden = false;
       botao.hidden = true;
-      area.firstElementChild.play().catch(() => {});
+      area
+        .querySelector('video')
+        ?.play()
+        .catch(() => {});
     });
   });
 
