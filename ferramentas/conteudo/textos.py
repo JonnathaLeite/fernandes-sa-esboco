@@ -78,13 +78,13 @@ TEXTOS = {
 }
 
 # Fotos do banner da página inicial (pasta assets/img/), na ordem em que aparecem:
-# equipe → marca → ambiente → detalhes. O segundo valor é o ponto da foto que
-# fica centralizado no celular, onde só cabe uma faixa vertical da imagem.
+# equipe → marca → ambiente → detalhes. Cada nome tem duas versões:
+# banner-<nome>.webp (computador) e banner-<nome>-celular.webp (celular e tablet).
 FOTOS_DO_BANNER = [
-    ("banner-equipe.webp", "77%"),
-    ("banner-marca.webp", "62%"),
-    ("banner-mesa.webp", "40%"),
-    ("banner-estojo.webp", "58%"),
-    ("banner-cartao.webp", "45%"),
-    ("banner-mesa-de-cima.webp", "60%"),
+    "equipe",
+    "marca",
+    "mesa",
+    "estojo",
+    "cartao",
+    "mesa-de-cima",
 ]

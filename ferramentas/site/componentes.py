@@ -52,11 +52,17 @@ def valores_dos_textos() -> dict[str, str]:
     return valores
 
 
+# Mesma regra do CSS: celular, ou tablet em pé, recebe a versão vertical da foto.
+TELA_ESTREITA = "(max-width: 680px), (orientation: portrait) and (max-width: 1100px)"
+
+
 def capa_slides(destino, raiz: str) -> str:
+    img = destino.assets(raiz) + "img/banner-"
     return "\n".join(
-        f'<div class="capa-slide{" is-ativo" if i == 0 else ""}" '
-        f"style=\"background-image: url('{destino.assets(raiz)}img/{foto}'); --foco-celular: {foco}\"></div>"
-        for i, (foto, foco) in enumerate(FOTOS_DO_BANNER)
+        f'<picture class="capa-slide{" is-ativo" if i == 0 else ""}">'
+        f'<source media="{TELA_ESTREITA}" srcset="{img}{foto}-celular.webp" />'
+        f'<img src="{img}{foto}.webp" alt="" decoding="async" /></picture>'
+        for i, foto in enumerate(FOTOS_DO_BANNER)
     )
 
 
