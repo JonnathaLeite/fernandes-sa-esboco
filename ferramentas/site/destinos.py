@@ -1,7 +1,8 @@
 """Destinos de publicação.
 
 O mesmo conteúdo de `fonte/` é montado para dois destinos com regras diferentes
-de endereço: o site estático (arquivos .html) e o tema WordPress (PHP).
+de endereço: o site estático (uma pasta por página, com endereços limpos como
+/servicos/) e o tema WordPress (PHP).
 """
 
 from ferramentas.config import MENU, PAGINAS_EXTRAS
@@ -14,14 +15,11 @@ class DestinoEstatico:
     nome = "estatico"
 
     def url(self, pagina: str, raiz: str) -> str:
-        arquivo = _PAGINAS[pagina][0]
-        # A Home é o endereço raiz do site (fernandesesa.com.br/), sem "index.html".
-        if arquivo == "index.html":
-            return raiz or "./"
-        return raiz + arquivo
+        # A Home é a raiz do site; na própria raiz o link relativo é "./".
+        return (raiz + _PAGINAS[pagina][0]) or "./"
 
     def url_artigo(self, slug: str, raiz: str) -> str:
-        return f"{raiz}blog/{slug}.html"
+        return f"{raiz}blog/{slug}/"
 
     def assets(self, raiz: str) -> str:
         return raiz + "assets/"

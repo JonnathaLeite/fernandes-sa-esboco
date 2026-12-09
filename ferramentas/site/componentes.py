@@ -135,7 +135,7 @@ def capa_do_artigo(slug: str, raiz: str) -> str:
 
 
 def cartao_artigo(artigo: dict, raiz: str) -> str:
-    link = f"{raiz}blog/{artigo['slug']}.html"
+    link = f"{raiz}blog/{artigo['slug']}/"
     return f"""<article class="post-card">
   <a class="post-card-capa" href="{link}" tabindex="-1" aria-hidden="true">
     <img src="{raiz}assets/img/blog/{artigo["slug"]}.webp" alt="" width="1200" height="675" loading="lazy" />

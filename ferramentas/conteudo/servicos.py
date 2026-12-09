@@ -1,6 +1,6 @@
 """Serviços do escritório.
 
-Este arquivo alimenta os cards da Home e a página `servicos.html`.
+Este arquivo alimenta os cards da Home e a página de serviços.
 Textos curtos e em linguagem simples: quem lê não precisa conhecer termos jurídicos.
 O campo `video` aponta para uma pergunta de `ferramentas/videos/perguntas.py`.
 """

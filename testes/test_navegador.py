@@ -49,7 +49,7 @@ def abrir(navegador, servidor):
 
 @pytest.mark.parametrize(
     "caminho",
-    ["index.html", "servicos.html", "profissionais.html", "duvidas.html", "blog.html", "contato.html"],
+    ["", "servicos/", "profissionais/", "duvidas/", "blog/", "contato/"],
 )
 @pytest.mark.parametrize("tela", [CELULAR, DESKTOP], ids=["celular", "desktop"])
 def test_sem_erros_e_sem_rolagem_lateral(abrir, caminho, tela):
@@ -61,7 +61,7 @@ def test_sem_erros_e_sem_rolagem_lateral(abrir, caminho, tela):
 
 
 def test_menu_do_celular(abrir):
-    pagina = abrir("index.html", CELULAR)
+    pagina = abrir("", CELULAR)
     botao = pagina.locator(".menu-botao")
     menu = pagina.locator(".menu")
     assert not menu.is_visible()
@@ -73,7 +73,7 @@ def test_menu_do_celular(abrir):
 
 
 def test_banner_alterna_e_pausa(abrir):
-    pagina = abrir("index.html")
+    pagina = abrir("")
     pontos = pagina.locator(".capa-pontos button")
     assert pontos.count() >= 2
     pontos.nth(1).click()
@@ -84,7 +84,7 @@ def test_banner_alterna_e_pausa(abrir):
 
 
 def test_card_de_servico_abre_e_toca_video(abrir):
-    pagina = abrir("index.html")
+    pagina = abrir("")
     card = pagina.locator(".servico-card").first
     card.locator("summary").click()
     assert card.evaluate("el => el.open")
@@ -96,14 +96,14 @@ def test_card_de_servico_abre_e_toca_video(abrir):
 
 
 def test_video_na_pagina_de_servicos(abrir):
-    pagina = abrir("servicos.html")
+    pagina = abrir("servicos/")
     bloco = pagina.locator(".servico").first
     bloco.locator("[data-video-inline]").click()
     assert bloco.locator(".servico-video video, .servico-video img").count() == 1
 
 
 def test_duvidas_filtro_e_link_direto(abrir):
-    pagina = abrir("duvidas.html#bpc")
+    pagina = abrir("duvidas/#bpc")
     assert pagina.locator("details.qa#bpc").get_attribute("class").find("is-active") >= 0
     filtros = pagina.locator(".qa-topics [data-topic]")
     filtro = filtros.nth(1)
@@ -126,7 +126,7 @@ def test_duvidas_filtro_e_link_direto(abrir):
     ],
 )
 def test_horario_de_atendimento_e_mapa(abrir, momento, esperado, noite):
-    pagina = abrir("contato.html", horario=momento)
+    pagina = abrir("contato/", horario=momento)
     indicador = pagina.locator("[data-open-status]").first
     assert esperado in indicador.inner_text()
     mapa = pagina.locator("[data-mapa]").first
@@ -134,7 +134,7 @@ def test_horario_de_atendimento_e_mapa(abrir, momento, esperado, noite):
 
 
 def test_sublinhado_do_menu_acompanha_o_mouse(abrir):
-    pagina = abrir("index.html")
+    pagina = abrir("")
 
     def sublinhados():
         return pagina.evaluate(
@@ -152,7 +152,7 @@ def test_sublinhado_do_menu_acompanha_o_mouse(abrir):
 
 
 def test_sublinhado_nao_volta_para_a_pagina_atual_entre_itens(abrir):
-    pagina = abrir("index.html")
+    pagina = abrir("")
     links = pagina.locator(".menu > a")
     primeira, ultima = links.nth(1).bounding_box(), links.nth(links.count() - 1).bounding_box()
     y = primeira["y"] + primeira["height"] / 2

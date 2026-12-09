@@ -4,8 +4,8 @@
   "private": true,
   "description": "Site institucional da Fernandes & Sá Advocacia.",
   "scripts": {
-    "format": "prettier --write \"fonte/**/*.html\" \"assets/**/*.{css,js}\" \"*.html\" \"blog/*.html\" \"*.md\"",
-    "format:check": "prettier --check \"fonte/**/*.html\" \"assets/**/*.{css,js}\" \"*.html\" \"blog/*.html\" \"*.md\""
+    "format": "prettier --write \"fonte/**/*.html\" \"assets/**/*.{css,js}\" \"index.html\" \"*/index.html\" \"blog/*/index.html\" \"*.md\"",
+    "format:check": "prettier --check \"fonte/**/*.html\" \"assets/**/*.{css,js}\" \"index.html\" \"*/index.html\" \"blog/*/index.html\" \"*.md\""
   },
   "devDependencies": {
     "prettier": "3.6.2"

@@ -92,8 +92,22 @@ def valores_comuns(destino, raiz: str, ativo: str = "") -> dict:
 
 
 def _endereco_publico(caminho: str) -> str:
-    """Endereço oficial da página; a Home é a raiz do domínio, sem /index.html."""
-    return URL_SITE if caminho == "index.html" else URL_SITE + caminho
+    """Endereço oficial da página: a pasta, sem "index.html" (ex.: .../servicos/)."""
+    return URL_SITE + caminho.removesuffix("index.html")
+
+
+def _destino_da_pagina(nome: str) -> tuple[str, str]:
+    """(arquivo gerado, raiz relativa). Cada página fica numa pasta própria: servicos/index.html."""
+    if nome == "index":
+        return "index.html", ""
+    return f"{nome}/index.html", "../"
+
+
+def _limpar_paginas_antigas(saida: Path) -> None:
+    """Remove páginas .html do formato antigo (servicos.html, blog/artigo.html) da raiz publicada."""
+    for antigo in [*saida.glob("*.html"), *saida.glob("blog/*.html")]:
+        if antigo.name != "index.html" and not antigo.name.startswith("google"):
+            antigo.unlink()
 
 
 def _sitemap(caminhos: list[str]) -> str:
@@ -138,21 +152,23 @@ def construir_site(saida: Path = RAIZ) -> list[Path]:
         arquivo.write_text(html, encoding="utf-8")
         gerados.append(arquivo)
 
-    listas = {
-        "ultimas_noticias": componentes.lista_artigos(artigos[:3], ""),
-        "todos_artigos": componentes.lista_artigos(artigos, ""),
-    }
+    _limpar_paginas_antigas(saida)
     for pagina in documentos("paginas"):
-        gravar(pagina.caminho.name, _montar_pagina(pagina.meta, pagina.corpo, "", pagina.caminho.name, listas))
+        caminho, raiz = _destino_da_pagina(pagina.caminho.stem)
+        listas = {
+            "ultimas_noticias": componentes.lista_artigos(artigos[:3], raiz),
+            "todos_artigos": componentes.lista_artigos(artigos, raiz),
+        }
+        gravar(caminho, _montar_pagina(pagina.meta, pagina.corpo, raiz, caminho, listas))
 
     for artigo in artigos:
-        caminho = f"blog/{artigo['slug']}.html"
+        caminho = f"blog/{artigo['slug']}/index.html"
         outros = [a for a in artigos if a["slug"] != artigo["slug"]][:2]
         extras = {
             **artigo,
             "data_extenso": componentes.data_por_extenso(artigo["data"]),
-            "imagem_destaque": componentes.capa_do_artigo(artigo["slug"], "../"),
-            "relacionados": componentes.lista_artigos(outros, "../"),
+            "imagem_destaque": componentes.capa_do_artigo(artigo["slug"], "../../"),
+            "relacionados": componentes.lista_artigos(outros, "../../"),
         }
         meta = {
             **artigo,
@@ -163,7 +179,7 @@ def construir_site(saida: Path = RAIZ) -> list[Path]:
             "chamada": artigo["resumo"],
             "descricao": artigo["resumo"],
         }
-        gravar(caminho, _montar_pagina(meta, parte("artigo"), "../", caminho, extras))
+        gravar(caminho, _montar_pagina(meta, parte("artigo"), "../../", caminho, extras))
 
     publicas = sorted(str(a.relative_to(saida)) for a in gerados if a.suffix == ".html")
     publicas.remove("index.html")

@@ -30,7 +30,7 @@ def test_sem_marcadores_nem_links_estaticos(tema):
     for arquivo in tema.rglob("*.php"):
         texto = arquivo.read_text(encoding="utf-8")
         assert "{{" not in texto, arquivo.name
-        assert not any(f'href="{p}.html' in texto for p in ("index", "servicos", "contato", "blog")), arquivo.name
+        assert not any(f'href="{p}/"' in texto for p in ("servicos", "contato", "blog")), arquivo.name
 
 
 @pytest.mark.skipif(not shutil.which("php"), reason="PHP não instalado")

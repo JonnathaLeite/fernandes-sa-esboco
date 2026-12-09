@@ -123,19 +123,20 @@ SOCIEDADES = (
 )
 
 # Chave, rótulo, arquivo no site estático e caminho no WordPress.
+# (chave, rótulo, endereço no site estático, endereço no WordPress)
 MENU = [
-    ("inicio", "Home", "index.html", "/"),
-    ("servicos", "Nossos serviços", "servicos.html", "/servicos/"),
-    ("profissionais", "Profissionais", "profissionais.html", "/profissionais/"),
-    ("duvidas", "Dúvidas em vídeo", "duvidas.html", "/duvidas/"),
-    ("blog", "Blog", "blog.html", "/blog/"),
-    ("contato", "Contato", "contato.html", "/contato/"),
+    ("inicio", "Home", "", "/"),
+    ("servicos", "Nossos serviços", "servicos/", "/servicos/"),
+    ("profissionais", "Profissionais", "profissionais/", "/profissionais/"),
+    ("duvidas", "Dúvidas em vídeo", "duvidas/", "/duvidas/"),
+    ("blog", "Blog", "blog/", "/blog/"),
+    ("contato", "Contato", "contato/", "/contato/"),
 ]
 
 # Páginas fora do menu, mas com endereço próprio.
 PAGINAS_EXTRAS = [
-    ("privacidade", "privacidade.html", "/privacidade/"),
-    ("cookies", "cookies.html", "/cookies/"),
+    ("privacidade", "privacidade/", "/privacidade/"),
+    ("cookies", "cookies/", "/cookies/"),
 ]
 
 SCRIPTS = ["menu", "capa", "servicos", "noticias", "duvidas", "horario", "email"]

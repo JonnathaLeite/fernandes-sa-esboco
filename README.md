@@ -25,14 +25,14 @@ Prévia: <https://jonnathaleite.github.io/fernandes-sa-esboco/>
 │   └── empacotar.py            gera os pacotes de publicação em dist/
 ├── assets/                     CSS, JS, imagens, fontes e vídeos (usados pelo site e pelo tema)
 ├── testes/                     pytest: páginas geradas, tema WordPress e navegador (Playwright)
-├── *.html, blog/               páginas geradas (não edite à mão)
+├── index.html, servicos/, blog/…  páginas geradas, uma pasta por página (não edite à mão)
 ├── .env.example                variáveis de ambiente
 ├── pyproject.toml              configuração do Ruff e do pytest
 ├── requirements-dev.txt        dependências de desenvolvimento
 └── package.json                Prettier
 ```
 
-As páginas `.html` da raiz são geradas e ficam versionadas porque o GitHub Pages publica a raiz da branch `main`.
+As páginas geradas ficam versionadas porque o GitHub Pages publica a raiz da branch `main`. Cada página é uma pasta com `index.html`, para os endereços saírem limpos (`/servicos/`, `/blog/nome-do-artigo/`), sem `.html`.
 
 ## Pré-requisitos
 
@@ -70,7 +70,7 @@ cp .env.example .env               # ajuste SITE_URL e HOSPEDAGEM
 | Lint e formatação do Python            | `ruff check .` e `ruff format .`                             |
 | Formatação de HTML, CSS, JS e Markdown | `npm run format`                                             |
 
-Ordem ao editar: altere `fonte/` (ou `ferramentas/conteudo/`), rode `npm run format`, depois `python -m ferramentas.site.construir` e `npx prettier --write "*.html" "blog/*.html"`, e por fim `pytest`. O teste `test_saida_na_raiz_esta_atualizada` acusa quando as páginas da raiz ficaram desatualizadas.
+Ordem ao editar: altere `fonte/` (ou `ferramentas/conteudo/`), rode `npm run format`, depois `python -m ferramentas.site.construir` e `npm run format` de novo (para formatar as páginas geradas), e por fim `pytest`. O teste `test_saida_na_raiz_esta_atualizada` acusa quando as páginas da raiz ficaram desatualizadas.
 
 ## Como o gerador funciona
 
@@ -87,7 +87,7 @@ capa: documentos.webp
 
 O restante é HTML com marcadores `{{ nome }}`. Os valores vêm de `ferramentas/config.py` (telefone, endereço, links) e dos componentes em `ferramentas/site/componentes.py`. Marcador sem valor interrompe a geração, para não publicar página quebrada.
 
-Os links são resolvidos por um "destino" (`ferramentas/site/destinos.py`): no site estático viram `servicos.html`; no tema WordPress viram `home_url( '/servicos/' )`. É assim que um único conteúdo gera os dois formatos.
+Os links são resolvidos por um "destino" (`ferramentas/site/destinos.py`): no site estático viram `servicos/`; no tema WordPress viram `home_url( '/servicos/' )`. É assim que um único conteúdo gera os dois formatos.
 
 ## Onde mudar o quê
 

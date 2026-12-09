@@ -1,5 +1,5 @@
 // Vídeo explicativo dentro do card do serviço, sem sair da página.
-// Sem JavaScript, o botão leva à pergunta correspondente em duvidas.html.
+// Sem JavaScript, o botão leva à pergunta correspondente na página de dúvidas.
 (() => {
   const botoes = document.querySelectorAll('[data-video-inline]');
 
