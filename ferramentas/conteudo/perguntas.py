@@ -250,6 +250,10 @@ PERGUNTAS = [
     },
 ]
 
+# Perguntas que já têm o vídeo gravado pelo escritório (assets/videos/<slug>.mp4).
+# As demais mostram a imagem "Em breve" (assets/videos/<slug>-em-breve.webp).
+VIDEOS_PRONTOS: set[str] = set()
+
 # Perguntas listadas no destaque da página inicial.
 DESTAQUES = ["tempo-de-contribuicao", "bpc", "pedido-negado", "acumular-beneficios"]
 

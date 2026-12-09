@@ -9,7 +9,7 @@ from datetime import date
 from html import escape
 
 from ferramentas.config import ESCRITORIO, SOCIEDADES, URL_SITE
-from ferramentas.conteudo.perguntas import DESTAQUES, PERGUNTAS, TEMAS
+from ferramentas.conteudo.perguntas import DESTAQUES, PERGUNTAS, TEMAS, VIDEOS_PRONTOS
 from ferramentas.conteudo.profissionais import PROFISSIONAIS
 from ferramentas.conteudo.servicos import SERVICOS
 from ferramentas.conteudo.textos import FOTOS_DO_BANNER, TEXTOS
@@ -157,31 +157,44 @@ def lista_artigos(artigos: list[dict], raiz: str) -> str:
 # Dúvidas em vídeo -----------------------------------------------------------
 
 
+def _arquivos_do_video(slug: str, destino, raiz: str) -> tuple[str, str]:
+    """(vídeo, capa) da pergunta. Sem vídeo gravado, o vídeo fica vazio e a capa é a de "Em breve"."""
+    base = f"{destino.assets(raiz)}videos/{slug}"
+    if slug in VIDEOS_PRONTOS:
+        return f"{base}.mp4", f"{base}.webp"
+    return "", f"{base}-em-breve.webp"
+
+
 def _pergunta(numero: int, pergunta: dict, destino, raiz: str) -> str:
     tema = TEMAS[pergunta["tema"]][0]
-    video = f"{destino.assets(raiz)}videos/{pergunta['slug']}"
+    video, capa = _arquivos_do_video(pergunta["slug"], destino, raiz)
     respostas = "".join(f"<p>{escape(paragrafo)}</p>" for paragrafo in pergunta["resposta"])
-    links = f'<a class="qa-nojs" href="{video}.mp4">Assistir ao vídeo</a>'
+    links = f'<a class="qa-nojs" href="{video}">Assistir ao vídeo</a>' if video else ""
     if pergunta["link"]:
         rotulo, alvo = pergunta["link"]
         externo = ' target="_blank" rel="noopener"' if alvo.startswith("http") else ""
         links += f'<a href="{resolver_link(destino, raiz, alvo)}"{externo}>{escape(rotulo)}</a>'
-    roteiro = "".join(
-        f"<li><strong>{escape(titulo)}.</strong> {escape(texto)}</li>" for titulo, texto in pergunta["telas"]
-    )
-    return f"""<details class="qa" id="{pergunta["slug"]}" data-topic="{pergunta["tema"]}" data-video="{video}.mp4" data-poster="{video}.webp">
+    if video:
+        meta = f'<span class="qa-play" aria-hidden="true">▶</span> {pergunta["duracao"]}'
+        roteiro = "".join(
+            f"<li><strong>{escape(titulo)}.</strong> {escape(texto)}</li>" for titulo, texto in pergunta["telas"]
+        )
+        transcricao = f"""<details class="qa-transcript">
+      <summary>Ler a transcrição do vídeo</summary>
+      <ol>{roteiro}</ol>
+    </details>"""
+    else:
+        meta, transcricao = "Vídeo em breve", ""
+    return f"""<details class="qa" id="{pergunta["slug"]}" data-topic="{pergunta["tema"]}" data-video="{video}" data-poster="{capa}">
   <summary>
     <span class="qa-num" aria-hidden="true">{numero:02d}</span>
     <span class="qa-q">{escape(pergunta["pergunta"])}</span>
-    <span class="qa-meta">{escape(tema)} · <span class="qa-play" aria-hidden="true">▶</span> {pergunta["duracao"]}</span>
+    <span class="qa-meta">{escape(tema)} · {meta}</span>
   </summary>
   <div class="qa-body">
     {respostas}
     <p class="qa-links">{links}</p>
-    <details class="qa-transcript">
-      <summary>Ler a transcrição do vídeo</summary>
-      <ol>{roteiro}</ol>
-    </details>
+    {transcricao}
   </div>
 </details>"""
 
@@ -200,7 +213,8 @@ def secao_duvidas(destino, raiz: str, valores: dict) -> str:
 
 def _detalhes_servico(servico: dict, destino, raiz: str) -> str:
     etiquetas = "".join(f"<li>{escape(item)}</li>" for item in servico["para_quem"])
-    video = f"{destino.assets(raiz)}videos/{servico['video']}"
+    video, capa = _arquivos_do_video(servico["video"], destino, raiz)
+    rotulo_video = "Assistir vídeo explicativo" if video else "Vídeo explicativo (em breve)"
     whatsapp = ESCRITORIO.whatsapp_url(f"Olá! Vim pelo site e gostaria de falar sobre {servico['nome']}.")
     return f"""<p class="servico-resumo">{escape(servico["resumo"])}</p>
 <p class="servico-rotulo">Para quem é</p>
@@ -208,8 +222,8 @@ def _detalhes_servico(servico: dict, destino, raiz: str) -> str:
 <p class="servico-ajuda"><strong>Como ajudamos:</strong> {escape(servico["como_ajudamos"])}</p>
 <div class="servico-video" hidden></div>
 <p class="servico-acoes">
-  <a class="button" href="{destino.url("duvidas", raiz)}#{servico["video"]}" data-video-inline="{video}.mp4" data-poster="{video}.webp">
-    <span aria-hidden="true">▶</span> Assistir vídeo explicativo
+  <a class="button" href="{destino.url("duvidas", raiz)}#{servico["video"]}" data-video-inline="{video}" data-poster="{capa}">
+    <span aria-hidden="true">▶</span> {rotulo_video}
   </a>
   <a class="button button-outline" href="{escape(whatsapp)}" target="_blank" rel="noopener">Falar sobre o meu caso</a>
 </p>"""

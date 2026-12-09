@@ -5,6 +5,7 @@ Requisitos: Pillow e FFmpeg disponível no terminal.
 Uso:
     python -m ferramentas.videos.gerar                 # todas as perguntas
     python -m ferramentas.videos.gerar --apenas bpc    # uma pergunta
+    python -m ferramentas.videos.gerar --em-breve      # só as capas "Em breve"
     Opções: --saida pasta, --serif-font arquivo.ttf, --sans-font arquivo.ttf
 """
 
@@ -77,6 +78,23 @@ class Quadros:
         self._rodape(draw, 0)
         return imagem
 
+    def em_breve(self):
+        """Capa provisória enquanto o vídeo do escritório não fica pronto."""
+        imagem, draw = self._base()
+        draw.text(
+            (65, 95), f"PERGUNTA FREQUENTE  ·  {self.tema.upper()}", font=fonte(self.sans, 23, 600), fill=ROSA_CLARO
+        )
+        fim = _bloco_de_texto(draw, self.pergunta["pergunta"], (64, 190), fonte(self.serif, 60), 640, BRANCO, 10)
+        selo = fonte(self.sans, 26, 700)
+        texto = "EM BREVE"
+        largura = draw.textlength(texto, font=selo) + 2 * 30
+        topo = fim + 44
+        draw.rounded_rectangle((64, topo, 64 + largura, topo + 58), 29, fill=ROSA)
+        draw.text((94, topo + 14), texto, font=selo, fill=FUNDO)
+        draw.text((64, topo + 82), "Vídeo em produção pelo escritório.", font=fonte(self.sans, 26), fill=CREME)
+        draw.text((65, 642), "FERNANDES & SÁ  •  ADVOCACIA", font=fonte(self.sans, 20, 600), fill=CREME)
+        return imagem
+
     def resposta(self, numero: int, titulo: str, texto: str):
         imagem, draw = self._base()
         draw.text((65, 95), f"{numero} DE 3  ·  {self.tema.upper()}", font=fonte(self.sans, 23, 600), fill=ROSA_CLARO)
@@ -140,6 +158,7 @@ def main() -> None:
     parser.add_argument("--sans-font")
     parser.add_argument("--saida", type=Path, default=ASSETS / "videos")
     parser.add_argument("--apenas", help="Gera só a pergunta com este slug.")
+    parser.add_argument("--em-breve", action="store_true", help="Gera só as capas provisórias 'Em breve'.")
     args = parser.parse_args()
     serif = achar_fonte(args.serif_font, SERIFADAS, "--serif-font")
     sans = achar_fonte(args.sans_font, SEM_SERIFA, "--sans-font")
@@ -147,6 +166,10 @@ def main() -> None:
     pasta.mkdir(parents=True, exist_ok=True)
     for pergunta in PERGUNTAS:
         if args.apenas and pergunta["slug"] != args.apenas:
+            continue
+        if args.em_breve:
+            Quadros(pergunta, serif, sans).em_breve().save(pasta / f"{pergunta['slug']}-em-breve.webp", quality=82)
+            print("em breve:", pergunta["slug"])
             continue
         gerar_video(pergunta, pasta, serif, sans)
         print("vídeo:", pergunta["slug"])

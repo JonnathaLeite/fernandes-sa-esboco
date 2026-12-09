@@ -53,10 +53,18 @@
     if (mudou) {
       video.pause();
       video.poster = pergunta.dataset.poster;
-      video.src = pergunta.dataset.video;
+      // Sem vídeo gravado ainda: fica só a capa "Em breve", sem controles.
+      if (pergunta.dataset.video) {
+        video.src = pergunta.dataset.video;
+        video.controls = true;
+      } else {
+        video.removeAttribute('src');
+        video.load();
+        video.controls = false;
+      }
     }
     posicionarPlayer();
-    if (tocar) video.play().catch(() => {});
+    if (tocar && pergunta.dataset.video) video.play().catch(() => {});
   }
 
   function recolher() {

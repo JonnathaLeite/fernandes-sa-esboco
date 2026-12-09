@@ -138,4 +138,4 @@ PAGINAS_EXTRAS = [
     ("cookies", "cookies.html", "/cookies/"),
 ]
 
-SCRIPTS = ["menu", "capa", "servicos", "noticias", "duvidas", "horario"]
+SCRIPTS = ["menu", "capa", "servicos", "noticias", "duvidas", "horario", "email"]

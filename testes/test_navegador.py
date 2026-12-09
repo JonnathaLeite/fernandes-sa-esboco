@@ -89,16 +89,17 @@ def test_card_de_servico_abre_e_toca_video(abrir):
     card.locator("summary").click()
     assert card.evaluate("el => el.open")
     card.locator("[data-video-inline]").click()
-    video = card.locator(".servico-video video")
-    assert video.count() == 1
-    assert video.get_attribute("src").endswith(".mp4")
+    area = card.locator(".servico-video")
+    assert area.is_visible()
+    # Vídeo gravado toca no lugar; enquanto não existe, aparece a capa "Em breve".
+    assert area.locator("video[src$='.mp4'], img[src$='-em-breve.webp']").count() == 1
 
 
 def test_video_na_pagina_de_servicos(abrir):
     pagina = abrir("servicos.html")
     bloco = pagina.locator(".servico").first
     bloco.locator("[data-video-inline]").click()
-    assert bloco.locator(".servico-video video").count() == 1
+    assert bloco.locator(".servico-video video, .servico-video img").count() == 1
 
 
 def test_duvidas_filtro_e_link_direto(abrir):

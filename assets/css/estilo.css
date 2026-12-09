@@ -927,7 +927,8 @@ img {
   background: #1d1518;
 }
 
-.servico-video video {
+.servico-video video,
+.servico-video img {
   display: block;
   width: 100%;
   height: 100%;
@@ -2087,4 +2088,20 @@ img {
   .policy-toc ol {
     columns: 1;
   }
+}
+
+/* Aviso de e-mail copiado (assets/js/email.js) */
+.aviso-copiado {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 60;
+  margin: 0;
+  padding: 0.75rem 1.1rem;
+  border-radius: var(--raio-botao);
+  background: var(--grafite);
+  color: var(--branco);
+  font-size: 0.9375rem;
+  box-shadow: var(--sombra);
+  transform: translateX(-50%);
 }
