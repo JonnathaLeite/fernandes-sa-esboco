@@ -78,10 +78,15 @@ def profissionais(destino, raiz: str) -> str:
     blocos = []
     for pessoa in PROFISSIONAIS:
         sociedade = sociedades[pessoa["sociedade"]]
-        apresentacao = pessoa["apresentacao"] or (
-            "Apresentação profissional a preencher: formação, especializações e trajetória."
-        )
-        classe = "" if pessoa["apresentacao"] else ' class="pendente"'
+        if pessoa["apresentacao"] or pessoa["formacao"]:
+            texto = f"<p>{escape(pessoa['apresentacao'])}</p>" if pessoa["apresentacao"] else ""
+            if pessoa["formacao"]:
+                itens = "".join(f"<li>{escape(item)}</li>" for item in pessoa["formacao"])
+                texto += f'<ul class="perfil-formacao">{itens}</ul>'
+        else:
+            texto = (
+                '<p class="pendente">Apresentação profissional a preencher: formação, especializações e trajetória.</p>'
+            )
         blocos.append(f"""<article class="perfil" id="{pessoa["slug"]}">
   <img class="perfil-foto" src="{destino.assets(raiz)}img/{pessoa["foto"]}" alt="{escape(pessoa["nome"])}" width="480" height="600" />
   <div class="perfil-texto">
@@ -89,7 +94,7 @@ def profissionais(destino, raiz: str) -> str:
     <h2>{escape(pessoa["nome"])}</h2>
     <p class="perfil-area">{escape(pessoa["area"])}</p>
     <p class="perfil-sociedade">{escape(sociedade.nome)} · CNPJ {sociedade.cnpj}</p>
-    <p{classe}>{escape(apresentacao)}</p>
+    {texto}
   </div>
 </article>""")
     return "\n".join(blocos)
