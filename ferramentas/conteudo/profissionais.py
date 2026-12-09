@@ -7,7 +7,7 @@ Com `apresentacao` vazia, o site estático mostra um aviso de texto pendente.
 PROFISSIONAIS = [
     {
         "slug": "lucas-fernandes",
-        "nome": "Dr. Lucas Renan Antunes Fernandes",
+        "nome": "Lucas Fernandes",
         "oab": "OAB/RO 11772",
         "area": "Direito Previdenciário e Seguridade Social",
         "foto": "equipe/lucas.webp",
@@ -16,7 +16,7 @@ PROFISSIONAIS = [
     },
     {
         "slug": "matheus-sa",
-        "nome": "Dr. Matheus Sá Santos",
+        "nome": "Matheus Sá",
         "oab": "OAB/RO 15992",
         "area": "Direito Previdenciário e Seguridade Social",
         "foto": "equipe/matheus.webp",
