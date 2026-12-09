@@ -715,8 +715,8 @@ svg {
     background: linear-gradient(
       to bottom,
       #2b2024e6 0%,
-      #2b2024c7 calc(100% - 84vw),
-      #2b202400 calc(100% - 62vw)
+      #2b2024c7 calc(100% - 90vw),
+      #2b202400 calc(100% - 72vw)
     );
   }
 
