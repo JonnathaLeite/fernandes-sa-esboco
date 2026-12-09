@@ -129,7 +129,11 @@ def _montar_pagina(meta: dict, conteudo: str, raiz: str, caminho: str, extras: d
         imagem=URL_SITE + meta.get("imagem", "assets/img/compartilhar.webp"),
         dados_estruturados=componentes.dados_estruturados(),
     )
-    valores["capa"] = preencher(parte("capa-pagina"), {**valores, **meta}) if meta.get("capa") else ""
+    valores["capa"] = (
+        preencher(parte("capa-pagina"), {**valores, **meta, "capa": componentes._img(meta["capa"])})
+        if meta.get("capa")
+        else ""
+    )
     valores["conteudo"] = preencher(conteudo, valores)
     valores["cabecalho"] = preencher(parte("cabecalho"), valores)
     valores["rodape"] = preencher(parte("rodape"), valores)
@@ -174,7 +178,8 @@ def construir_site(saida: Path = RAIZ) -> list[Path]:
             **artigo,
             "menu": "blog",
             "imagem": f"assets/img/blog/{artigo['slug']}.webp",
-            "capa": artigo["foto"],
+            # Topo dos artigos usa a mesma foto do escritório da página do Blog.
+            "capa": "capa-blog.webp",
             "sobretitulo": artigo["tema"],
             "chamada": artigo["resumo"],
             "descricao": artigo["resumo"],

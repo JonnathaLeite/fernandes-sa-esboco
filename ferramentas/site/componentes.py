@@ -71,13 +71,26 @@ TELA_ESTREITA = "(max-width: 680px), (orientation: portrait) and (max-width: 110
 
 
 def capa_slides(destino, raiz: str) -> str:
-    img = destino.assets(raiz) + "img/banner-"
-    return "\n".join(
-        f'<picture class="capa-slide{" is-ativo" if i == 0 else ""}">'
-        f'<source media="{TELA_ESTREITA}" srcset="{img}{_img(f"banner-{foto}-celular.webp")[7:]}" />'
-        f'<img src="{img}{_img(f"banner-{foto}.webp")[7:]}" alt="" decoding="async" /></picture>'
-        for i, foto in enumerate(FOTOS_DO_BANNER)
-    )
+    """Só a primeira foto carrega com a página; as outras são baixadas pelo capa.js
+    depois que a página termina de abrir, para o site abrir mais rápido."""
+    img = destino.assets(raiz) + "img/"
+    slides = []
+    for i, foto in enumerate(FOTOS_DO_BANNER):
+        celular = img + _img(f"banner-{foto}-celular.webp")
+        computador = img + _img(f"banner-{foto}.webp")
+        if i == 0:
+            slides.append(
+                '<picture class="capa-slide is-ativo">'
+                f'<source media="{TELA_ESTREITA}" srcset="{celular}" />'
+                f'<img src="{computador}" alt="" fetchpriority="high" /></picture>'
+            )
+        else:
+            slides.append(
+                '<picture class="capa-slide">'
+                f'<source media="{TELA_ESTREITA}" data-srcset="{celular}" />'
+                f'<img data-src="{computador}" alt="" decoding="async" /></picture>'
+            )
+    return "\n".join(slides)
 
 
 def duvidas_destaque(destino, raiz: str) -> str:

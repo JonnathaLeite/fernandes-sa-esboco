@@ -18,6 +18,21 @@
   }
 
   const slides = Array.from(midia.querySelectorAll('.capa-slide'));
+
+  // As fotos depois da primeira só são baixadas quando a página termina de abrir.
+  function carregar(slide) {
+    slide.querySelectorAll('[data-srcset]').forEach((el) => {
+      el.srcset = el.dataset.srcset;
+      el.removeAttribute('data-srcset');
+    });
+    slide.querySelectorAll('[data-src]').forEach((el) => {
+      el.src = el.dataset.src;
+      el.removeAttribute('data-src');
+    });
+  }
+  const carregarTodas = () => slides.forEach(carregar);
+  if (document.readyState === 'complete') carregarTodas();
+  else window.addEventListener('load', carregarTodas, { once: true });
   const controles = document.querySelector('[data-capa-controles]');
   if (slides.length < 2 || !controles) return;
 
@@ -48,6 +63,7 @@
 
     atual = (indice + slides.length) % slides.length;
     const slide = slides[atual];
+    carregar(slide);
     slide.classList.add('is-ativo');
     botoes.forEach((botao, i) => botao.setAttribute('aria-current', String(i === atual)));
 
