@@ -90,10 +90,25 @@ def valores_comuns(destino, raiz: str, ativo: str = "") -> dict:
     return valores
 
 
+def _endereco_publico(caminho: str) -> str:
+    """Endereço oficial da página; a Home é a raiz do domínio, sem /index.html."""
+    return URL_SITE if caminho == "index.html" else URL_SITE + caminho
+
+
+def _sitemap(caminhos: list[str]) -> str:
+    """Mapa do site para os buscadores (Google Search Console)."""
+    urls = "".join(f"  <url><loc>{escape(_endereco_publico(c))}</loc></url>\n" for c in caminhos)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
+
+
+def _robots() -> str:
+    return f"User-agent: *\nAllow: /\n\nSitemap: {URL_SITE}sitemap.xml\n"
+
+
 def _montar_pagina(meta: dict, conteudo: str, raiz: str, caminho: str, extras: dict) -> str:
     valores = {**valores_comuns(DESTINO, raiz, meta.get("menu", "")), **_tags_de_recursos(raiz), **extras}
     valores.update(
-        url=URL_SITE + caminho,
+        url=_endereco_publico(caminho),
         titulo_pagina=meta.get("titulo_pagina") or f"{meta['titulo']} | {escape(ESCRITORIO.nome)}",
         descricao=meta["descricao"],
         imagem=URL_SITE + meta.get("imagem", "assets/img/compartilhar.webp"),
@@ -148,6 +163,11 @@ def construir_site(saida: Path = RAIZ) -> list[Path]:
             "descricao": artigo["resumo"],
         }
         gravar(caminho, _montar_pagina(meta, parte("artigo"), "../", caminho, extras))
+
+    publicas = sorted(str(a.relative_to(saida)) for a in gerados if a.suffix == ".html")
+    publicas.remove("index.html")
+    (saida / "sitemap.xml").write_text(_sitemap(["index.html", *publicas]), encoding="utf-8")
+    (saida / "robots.txt").write_text(_robots(), encoding="utf-8")
 
     if saida.resolve() != RAIZ.resolve():
         for item in ARQUIVOS_PUBLICOS:
