@@ -81,11 +81,14 @@ TEXTOS = {
     ),
 }
 
-# Fotos do banner da página inicial (pasta assets/img/). Hoje só a foto da equipe:
-# as fotos do escritório ficam no topo das outras páginas, para não se repetirem.
-# Cada nome tem duas versões: banner-<nome>.webp (computador) e
-# banner-<nome>-celular.webp (celular e tablet). Com duas ou mais, o banner passa
-# a trocar de foto sozinho.
+# Fotos do banner da página inicial (pasta assets/img/), na ordem em que aparecem:
+# equipe → marca → ambiente → detalhes. Cada nome tem duas versões:
+# banner-<nome>.webp (computador) e banner-<nome>-celular.webp (celular e tablet).
 FOTOS_DO_BANNER = [
     "equipe",
+    "marca",
+    "mesa",
+    "estojo",
+    "cartao",
+    "mesa-de-cima",
 ]
