@@ -27,7 +27,8 @@ from ferramentas.site.destinos import DestinoEstatico, links_das_paginas, menu
 from ferramentas.site.documentos import documentos, icones, parte, preencher
 
 DESTINO = DestinoEstatico()
-ARQUIVOS_PUBLICOS = ["assets", ".nojekyll"]
+# Copiados como estão para a pasta publicada (inclui a verificação do Google Search Console).
+ARQUIVOS_PUBLICOS = ["assets", ".nojekyll", "google4e9ca6d4ebbeda3e.html"]
 
 
 def _versao(arquivo: Path) -> str:
