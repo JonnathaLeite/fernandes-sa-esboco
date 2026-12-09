@@ -714,9 +714,9 @@ svg {
   .capa-inicio::before {
     background: linear-gradient(
       to bottom,
-      #2b2024e6 0%,
-      #2b2024c7 calc(100% - 90vw),
-      #2b202400 calc(100% - 72vw)
+      #2a2420d9 0%,
+      #2a2420a6 calc(100% - 90vw),
+      #2a242000 calc(100% - 72vw)
     );
   }
 
@@ -812,6 +812,7 @@ svg {
   min-height: clamp(340px, 46vh, 440px);
   min-height: clamp(340px, 46dvh, 440px);
   padding-block: calc(var(--altura-topo) + 2rem) 3rem;
+  background-position: right center;
 }
 
 /* Camada escura sobre a foto, que vem do atributo style de cada página. */
@@ -820,7 +821,17 @@ svg {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, #2b2024f2 0%, #2b2024d9 50%, #2b202480 100%);
+  background: linear-gradient(90deg, #2b2024f0 0%, #2b2024d1 38%, #2b202459 62%, #2b20241a 100%);
+}
+
+@media (max-width: 680px), (orientation: portrait) and (max-width: 1100px) {
+  .capa-pagina {
+    background-position: 78% center;
+  }
+
+  .capa-pagina::before {
+    background: linear-gradient(180deg, #2b202480 0%, #2b2024c7 100%);
+  }
 }
 
 .capa-pagina h1 {
