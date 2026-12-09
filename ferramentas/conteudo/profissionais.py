@@ -16,6 +16,7 @@ PROFISSIONAIS = [
         "sociedade": "lucas",
         "apresentacao": "Atua no Direito Previdenciário há 10 anos.",
         "formacao": [
+            "Graduação em Direito pela Universidade São Lucas.",
             "MBA em Advocacia Estratégica do Agronegócio pela Faculdade de Direito de Campinas (Unità), em andamento.",
             "Pós-graduação em Direito Previdenciário e Processo do Trabalho pela Pontifícia Universidade Católica "
             "de São Paulo (PUC-SP), em andamento.",
@@ -30,6 +31,7 @@ PROFISSIONAIS = [
         "sociedade": "matheus",
         "apresentacao": "Atua no Direito Previdenciário há 10 anos.",
         "formacao": [
+            "Graduação em Direito pela Universidade São Lucas.",
             "MBA em Advocacia Estratégica do Agronegócio pela Faculdade de Direito de Campinas (Unità), em andamento.",
             "Pós-graduação em Direito Previdenciário e Processo do Trabalho pela Pontifícia Universidade Católica "
             "de São Paulo (PUC-SP), em andamento.",
