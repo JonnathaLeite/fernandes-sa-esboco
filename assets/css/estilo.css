@@ -62,6 +62,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--branco);
   color: var(--texto);
   font: 1rem/1.65 var(--fonte-texto);
@@ -103,8 +104,11 @@ summary:focus-visible {
   outline-offset: 4px;
 }
 
-img {
+img,
+video,
+svg {
   max-width: 100%;
+  height: auto;
 }
 
 [hidden] {
@@ -355,6 +359,20 @@ img {
 
 .contact-float:hover {
   background: var(--vinho-escuro);
+}
+
+.contact-float {
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+@media (max-width: 680px), (orientation: portrait) and (max-width: 1100px) {
+  .contact-float.is-recolhido {
+    opacity: 0;
+    transform: translateY(1rem);
+    pointer-events: none;
+  }
 }
 
 @media (max-width: 760px) {
@@ -610,8 +628,10 @@ img {
   isolation: isolate;
   align-items: center;
   min-height: clamp(620px, 96vh, 880px);
+  min-height: clamp(620px, 96dvh, 880px);
   overflow: hidden;
   padding-block: calc(var(--altura-topo) + 2rem) clamp(9rem, 22vh, 13rem);
+  padding-block: calc(var(--altura-topo) + 2rem) clamp(9rem, 22dvh, 13rem);
 }
 
 /* Camadas do banner: mídia (fotos ou vídeo) → escurecimento lateral → degradê inferior → texto */
@@ -673,12 +693,13 @@ img {
   background: linear-gradient(to bottom, transparent 0%, #fefefe99 60%, var(--branco) 100%);
 }
 
-/* Celular e tablet em pé: a foto aparece inteira embaixo e o texto fica acima dela. */
+/* Celular e tablet em pé: a foto fica atrás do texto, inteira na largura, com o
+   topo dela se dissolvendo no escuro de cima (como o degradê lateral do computador). */
 @media (max-width: 680px), (orientation: portrait) and (max-width: 1100px) {
   .capa-inicio {
     align-items: flex-start;
     min-height: 0;
-    padding-bottom: calc(76.8vw + 1.5rem);
+    padding-bottom: calc(65vw + 1.25rem);
   }
 
   .capa-slide:nth-child(n) {
@@ -686,15 +707,16 @@ img {
   }
 
   .capa-slide img {
+    height: 100%;
     object-position: center bottom;
   }
 
   .capa-inicio::before {
     background: linear-gradient(
       to bottom,
-      #2b2024eb 0%,
-      #2b2024d9 calc(100% - 76.8vw - 3rem),
-      #2b202400 calc(100% - 66vw)
+      #2b2024e6 0%,
+      #2b2024c7 calc(100% - 84vw),
+      #2b202400 calc(100% - 62vw)
     );
   }
 
@@ -788,6 +810,7 @@ img {
   position: relative;
   isolation: isolate;
   min-height: clamp(340px, 46vh, 440px);
+  min-height: clamp(340px, 46dvh, 440px);
   padding-block: calc(var(--altura-topo) + 2rem) 3rem;
 }
 
