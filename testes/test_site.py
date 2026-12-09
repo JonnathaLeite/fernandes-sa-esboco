@@ -81,7 +81,8 @@ def test_cabecalho_seo(paginas, nome):
 def test_menu_marca_pagina_atual(paginas, nome):
     html = paginas[nome]
     assert html.count('aria-current="page"') == 1
-    assert re.search(rf'href="{re.escape(nome)}"\s+aria-current="page"', html), nome
+    endereco = "./" if nome == "index.html" else nome
+    assert re.search(rf'href="{re.escape(endereco)}"\s+aria-current="page"', html), nome
 
 
 def test_links_internos_e_ancoras_existem(site, paginas):

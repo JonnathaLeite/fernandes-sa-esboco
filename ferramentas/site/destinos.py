@@ -14,7 +14,11 @@ class DestinoEstatico:
     nome = "estatico"
 
     def url(self, pagina: str, raiz: str) -> str:
-        return raiz + _PAGINAS[pagina][0]
+        arquivo = _PAGINAS[pagina][0]
+        # A Home é o endereço raiz do site (fernandesesa.com.br/), sem "index.html".
+        if arquivo == "index.html":
+            return raiz or "./"
+        return raiz + arquivo
 
     def url_artigo(self, slug: str, raiz: str) -> str:
         return f"{raiz}blog/{slug}.html"
