@@ -14,7 +14,7 @@ PROFISSIONAIS = [
         "area": "Direito Previdenciário e Seguridade Social",
         "foto": "equipe/lucas.webp",
         "sociedade": "lucas",
-        "apresentacao": "Atua no Direito Previdenciário há 10 anos.",
+        "apresentacao": "Experiência no Direito Previdenciário há 10 anos.",
         "formacao": [
             "Graduação em Direito pela Universidade São Lucas.",
             "MBA em Advocacia Estratégica do Agronegócio pela Faculdade de Direito de Campinas (Unità), em andamento.",
@@ -29,7 +29,7 @@ PROFISSIONAIS = [
         "area": "Direito Previdenciário e Seguridade Social",
         "foto": "equipe/matheus.webp",
         "sociedade": "matheus",
-        "apresentacao": "Atua no Direito Previdenciário há 10 anos.",
+        "apresentacao": "Experiência no Direito Previdenciário há 10 anos.",
         "formacao": [
             "Graduação em Direito pela Universidade São Lucas.",
             "MBA em Advocacia Estratégica do Agronegócio pela Faculdade de Direito de Campinas (Unità), em andamento.",
